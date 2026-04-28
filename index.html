@@ -14,15 +14,15 @@
 // ║  console.firebase.google.com → Project Settings → Web   ║
 // ╚══════════════════════════════════════════════════════════╝
 const FB_CONFIG = {
-  apiKey:            "PASTE_apiKey",
-  authDomain:        "PASTE_authDomain",
-  databaseURL:       "PASTE_databaseURL",
-  projectId:         "PASTE_projectId",
-  storageBucket:     "PASTE_storageBucket",
-  messagingSenderId: "PASTE_messagingSenderId",
-  appId:             "PASTE_appId"
+  apiKey:            "AIzaSyC4MHNB4A9HjsPv9luddVv5QQtZiAtSlic",
+  authDomain:        "jelajah-nusantara-7cf99.firebaseapp.com",
+  databaseURL:       "https://jelajah-nusantara-7cf99-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "jelajah-nusantara-7cf99",
+  storageBucket:     "jelajah-nusantara-7cf99.firebasestorage.app",
+  messagingSenderId: "250412775023",
+  appId:             "1:250412775023:web:6e716f41dba8fed7adff9a"
 };
-const _fbReady = FB_CONFIG.apiKey && !FB_CONFIG.apiKey.includes('PASTE');
+const _fbReady = FB_CONFIG.AIzaSyC4MHNB4A9HjsPv9luddVv5QQtZiAtSlic && !FB_CONFIG.AIzaSyC4MHNB4A9HjsPv9luddVv5QQtZiAtSlic.includes;
 let _rtdb = null;
 if (_fbReady) {
   try { firebase.initializeApp(FB_CONFIG); _rtdb = firebase.database(); }
