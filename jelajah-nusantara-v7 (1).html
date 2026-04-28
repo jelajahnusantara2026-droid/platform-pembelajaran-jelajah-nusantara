@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelajah Nusantara – PKN SMP Kelas 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  FIREBASE CONFIG — Ganti dengan config proyek Anda       ║
+// ║  console.firebase.google.com → Project Settings → Web   ║
+// ╚══════════════════════════════════════════════════════════╝
+const FB_CONFIG = {
+  apiKey:            "PASTE_apiKey",
+  authDomain:        "PASTE_authDomain",
+  databaseURL:       "PASTE_databaseURL",
+  projectId:         "PASTE_projectId",
+  storageBucket:     "PASTE_storageBucket",
+  messagingSenderId: "PASTE_messagingSenderId",
+  appId:             "PASTE_appId"
+};
+const _fbReady = FB_CONFIG.apiKey && !FB_CONFIG.apiKey.includes('PASTE');
+let _rtdb = null;
+if (_fbReady) {
+  try { firebase.initializeApp(FB_CONFIG); _rtdb = firebase.database(); }
+  catch(e) { console.warn('Firebase gagal:', e); }
+}
+</script>
+<style>
+  :root {
+    --merah: #C0392B;
+    --merah2: #E74C3C;
+    --putih: #FAFAF7;
+    --emas: #D4A017;
+    --emas2: #F0C040;
+    --biru: #1A3A5C;
+    --biru2: #2E6DA4;
+    --hijau: #1E6B3C;
+    --abu: #F0EDE8;
+    --teks: #1C1C1C;
+    --teks2: #555;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--putih);
+    color: var(--teks);
+    min-height: 100vh;
+  }
+  /* ===== LANDING PAGE ===== */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .land-hero {
+    background: linear-gradient(135deg, var(--biru) 0%, #0D2440 60%, #1A3A5C 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+  }
+  .land-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .batik-accent {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%);
+    top: -100px; right: -80px;
+  }
+  .batik-accent2 {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,57,43,0.15) 0%, transparent 70%);
+    bottom: 0; left: -60px;
+  }
+  .land-logo {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1rem;
+  }
+  .land-logo-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--emas), var(--emas2));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 32px rgba(212,160,23,0.4);
+  }
+  .land-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    position: relative; z-index: 2;
+  }
+  .land-title span { color: var(--emas2); }
+  .land-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    margin: 0.75rem 0 2rem;
+    position: relative; z-index: 2;
+    letter-spacing: 0.5px;
+  }
+  .land-badges {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 2; margin-bottom: 2.5rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .land-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    position: relative; z-index: 2; width: 100%; max-width: 480px;
+  }
+  .land-card {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+    text-align: center;
+  }
+  .land-card:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+  .land-card .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .land-card h3 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .land-card p { color: rgba(255,255,255,0.6); font-size: 0.78rem; }
+  .land-card.guru { border-color: rgba(212,160,23,0.5); }
+  .land-card.murid { border-color: rgba(192,57,43,0.5); }
+  .land-footer {
+    background: #0D2440;
+    text-align: center;
+    padding: 1.25rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .land-footer strong { color: var(--emas2); }
+
+  /* ===== MODAL / OVERLAY ===== */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.2s;
+  }
+  .overlay.hidden { display: none; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2rem;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-logo { text-align: center; margin-bottom: 1.5rem; }
+  .modal-logo .icon { font-size: 2.5rem; }
+  .modal-logo h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--biru); margin-top: 0.5rem; }
+  .modal-logo p { font-size: 0.85rem; color: var(--teks2); margin-top: 0.25rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--teks); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    border: 2px solid #E8E4DF;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    background: var(--abu);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--biru2);
+    background: #fff;
+  }
+  .otp-boxes { display: flex; gap: 0.5rem; justify-content: center; }
+  .otp-box {
+    width: 48px; height: 56px;
+    border: 2px solid #E8E4DF;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.5rem; font-weight: 700;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--abu);
+    color: var(--biru);
+    caret-color: var(--biru2);
+    -webkit-text-security: none;
+  }
+  .otp-box:focus { border-color: var(--biru2); background: #fff; box-shadow: 0 0 0 3px rgba(46,109,164,0.15); }
+  .otp-box.filled { border-color: var(--biru); background: #EBF3FB; }
+  /* Profile photo upload */
+  .profile-photo-wrap { position: relative; width: 90px; height: 90px; margin: 0 auto 1rem; cursor: pointer; }
+  .profile-photo-wrap .profile-avatar { margin: 0; width: 90px; height: 90px; }
+  .profile-photo-wrap img.prof-img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--emas); box-shadow: 0 8px 24px rgba(212,160,23,0.3); }
+  .photo-edit-badge { position: absolute; bottom: 2px; right: 2px; background: var(--biru); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; border: 2px solid #fff; }
+  #photo-file-input { display: none; }
+  .topbar-avatar-img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
+  /* Email sending animation */
+  .sending-otp { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.8rem; background: #EBF3FB; border-radius: 10px; font-size: 0.83rem; color: var(--biru2); margin-bottom: 0.75rem; }
+  .dot-spin { display: inline-flex; gap: 3px; }
+  .dot-spin span { width: 6px; height: 6px; border-radius: 50%; background: var(--biru2); animation: dotBounce 1.2s infinite; }
+  .dot-spin span:nth-child(2) { animation-delay: 0.2s; }
+  .dot-spin span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotBounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1);opacity:1} }
+  /* Quiz token reveal for guru */
+  .quiz-token-reveal { background: linear-gradient(135deg, var(--biru), #0D2440); border-radius: 14px; padding: 1.1rem; text-align: center; margin-top: 0.75rem; }
+  .quiz-token-reveal .token-code { font-size: 1.6rem; letter-spacing: 4px; }
+  .quiz-token-reveal .token-label { font-size: 0.75rem; opacity: 0.65; color: #fff; }
+  .btn {
+    display: block; width: 100%;
+    padding: 0.85rem;
+    border: none; border-radius: 12px;
+    font-family: inherit; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--biru), var(--biru2));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,92,0.4); }
+  .btn-danger { background: linear-gradient(135deg, var(--merah), var(--merah2)); color: #fff; }
+  .btn-success { background: linear-gradient(135deg, var(--hijau), #28a74b); color: #fff; }
+  .btn-gold { background: linear-gradient(135deg, var(--emas), var(--emas2)); color: var(--biru); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--biru2);
+    color: var(--biru2);
+  }
+  .btn-sm { padding: 0.5rem 1rem; font-size: 0.82rem; border-radius: 8px; display: inline-block; width: auto; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+  .link-btn { background: none; border: none; color: var(--biru2); cursor: pointer; font-size: 0.85rem; font-family: inherit; text-decoration: underline; }
+  .modal-footer { text-align: center; margin-top: 1rem; font-size: 0.82rem; color: var(--teks2); }
+  .alert { padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.85rem; margin-bottom: 1rem; }
+  .alert-info { background: #EBF3FB; color: #1A5276; border-left: 3px solid var(--biru2); }
+  .alert-success { background: #EAFAF1; color: #1E6B3C; border-left: 3px solid var(--hijau); }
+  .alert-error { background: #FDEDEC; color: #922B21; border-left: 3px solid var(--merah); }
+
+  /* ===== APP SHELL ===== */
+  #app { display: none; flex-direction: column; min-height: 100vh; }
+  .topbar {
+    background: linear-gradient(90deg, var(--biru) 0%, #1E4D7A 100%);
+    padding: 0.85rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .topbar-brand { display: flex; align-items: center; gap: 0.6rem; flex: 1; }
+  .topbar-brand .ticon { font-size: 1.4rem; }
+  .topbar-brand h1 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff; font-weight: 900; }
+  .topbar-brand span { color: var(--emas2); }
+  .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--emas), var(--emas2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--biru);
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .role-badge {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.72rem; font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .bottomnav {
+    background: #fff;
+    border-top: 2px solid #EEEBE5;
+    display: flex;
+    position: sticky; bottom: 0; z-index: 50;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 0.65rem 0.25rem;
+    cursor: pointer; border: none; background: none;
+    font-family: inherit; transition: all 0.2s;
+    color: #999;
+    position: relative;
+  }
+  .nav-item.active { color: var(--biru); }
+  .nav-item.active::before {
+    content: '';
+    position: absolute; top: 0; left: 20%; right: 20%; height: 3px;
+    background: var(--biru); border-radius: 0 0 4px 4px;
+  }
+  .nav-item .nicon { font-size: 1.3rem; margin-bottom: 0.15rem; }
+  .nav-item .nlabel { font-size: 0.62rem; font-weight: 600; }
+  .main-content { flex: 1; overflow-y: auto; padding: 1.25rem; }
+
+  /* ===== CARDS & SECTIONS ===== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--biru);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border: 1.5px solid #EEEBE5;
+    margin-bottom: 1rem;
+  }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .card-title { font-weight: 700; font-size: 1rem; color: var(--teks); }
+  .card-sub { font-size: 0.82rem; color: var(--teks2); margin-top: 0.15rem; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .stat-card {
+    background: linear-gradient(135deg, var(--biru) 0%, var(--biru2) 100%);
+    border-radius: 16px; padding: 1rem;
+    color: #fff; text-align: center;
+  }
+  .stat-card.gold { background: linear-gradient(135deg, var(--emas) 0%, var(--emas2) 100%); color: var(--biru); }
+  .stat-card.red { background: linear-gradient(135deg, var(--merah) 0%, var(--merah2) 100%); }
+  .stat-card.green { background: linear-gradient(135deg, var(--hijau) 0%, #28a74b 100%); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+  .stat-label { font-size: 0.75rem; font-weight: 600; opacity: 0.85; margin-top: 0.25rem; }
+  .chip {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .chip-blue { background: #EBF3FB; color: var(--biru2); }
+  .chip-red { background: #FDEDEC; color: var(--merah); }
+  .chip-green { background: #EAFAF1; color: var(--hijau); }
+  .chip-gold { background: #FEF9E7; color: #9A7D0A; }
+  .divider { height: 1px; background: #EEEBE5; margin: 1rem 0; }
+  .list-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.85rem 0; border-bottom: 1px solid #F5F2ED;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .list-icon.blue { background: #EBF3FB; }
+  .list-icon.red { background: #FDEDEC; }
+  .list-icon.gold { background: #FEF9E7; }
+  .list-icon.green { background: #EAFAF1; }
+  .list-body { flex: 1; }
+  .list-title { font-weight: 600; font-size: 0.9rem; color: var(--teks); }
+  .list-meta { font-size: 0.78rem; color: var(--teks2); margin-top: 0.15rem; }
+
+  /* ===== TOKEN DISPLAY ===== */
+  .token-box {
+    background: linear-gradient(135deg, var(--biru) 0%, #0D2440 100%);
+    border-radius: 16px; padding: 1.25rem;
+    text-align: center; color: #fff; margin: 0.75rem 0;
+  }
+  .token-code {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    letter-spacing: 6px; color: var(--emas2);
+    margin: 0.5rem 0;
+  }
+  .token-label { font-size: 0.8rem; opacity: 0.7; }
+
+  /* ===== QUIZ ===== */
+  .quiz-progress { background: #EEEBE5; border-radius: 50px; height: 8px; margin-bottom: 1.5rem; overflow: hidden; }
+  .quiz-progress-bar { height: 100%; background: linear-gradient(90deg, var(--biru), var(--biru2)); border-radius: 50px; transition: width 0.4s; }
+  .quiz-q-num { font-size: 0.8rem; font-weight: 600; color: var(--biru2); margin-bottom: 0.5rem; }
+  .quiz-question { font-size: 1.05rem; font-weight: 700; color: var(--teks); margin-bottom: 1.25rem; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .quiz-opt {
+    background: var(--abu);
+    border: 2px solid #EEEBE5;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    cursor: pointer; font-family: inherit;
+    font-size: 0.9rem; font-weight: 500;
+    text-align: left; transition: all 0.2s;
+    color: var(--teks);
+  }
+  .quiz-opt:hover { border-color: var(--biru2); background: #EBF3FB; }
+  .quiz-opt.selected { border-color: var(--biru); background: #EBF3FB; color: var(--biru); font-weight: 700; }
+  .quiz-opt.correct { border-color: var(--hijau); background: #EAFAF1; color: var(--hijau); }
+  .quiz-opt.wrong { border-color: var(--merah); background: #FDEDEC; color: var(--merah); }
+  .quiz-nav { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+  .quiz-result { text-align: center; padding: 1.5rem 0; }
+  .quiz-score { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; }
+  .score-green { color: var(--hijau); }
+  .score-gold { color: var(--emas); }
+  .score-red { color: var(--merah); }
+
+  /* ===== MATERI VIEW ===== */
+  .materi-content { line-height: 1.75; font-size: 0.92rem; color: var(--teks); }
+  .materi-content h3 { font-family: 'Playfair Display', serif; color: var(--biru); font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
+  .materi-content p { margin-bottom: 0.75rem; }
+  .materi-content .highlight { background: #FEF9E7; border-left: 3px solid var(--emas); padding: 0.6rem 0.85rem; border-radius: 0 8px 8px 0; margin: 0.75rem 0; font-style: italic; }
+
+  /* ===== PROFILE ===== */
+  .profile-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--emas), var(--emas2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 700; color: var(--biru);
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px rgba(212,160,23,0.3);
+  }
+
+  /* ===== MISC ===== */
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--teks2); }
+  .empty-state .eicon { font-size: 3rem; margin-bottom: 0.75rem; }
+  .empty-state p { font-size: 0.88rem; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    color: var(--biru2); font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; border: none; background: none; font-family: inherit;
+    margin-bottom: 1rem;
+  }
+  input[type=number]::-webkit-inner-spin-button { display: none; }
+  .hidden { display: none !important; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; }
+  .mt1 { margin-top: 1rem; }
+  .text-center { text-align: center; }
+  .mb1 { margin-bottom: 1rem; }
+  .tag { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: var(--biru); color: #fff; padding: 0.65rem 0.75rem; text-align: left; font-size: 0.8rem; }
+  td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #EEEBE5; }
+  tr:hover td { background: #F8F6F2; }
+  .guru-create-form { background: var(--abu); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+  .guru-create-form h4 { font-weight: 700; margin-bottom: 1rem; color: var(--biru); }
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 400px) { .input-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING ===== -->
+<div id="landing">
+  <div class="land-hero">
+    <div class="batik-accent"></div>
+    <div class="batik-accent2"></div>
+    <div class="land-logo">
+      <div class="land-logo-icon">🏝️</div>
+      <h1 class="land-title">Jelajah <span>Nusantara</span></h1>
+      <p class="land-sub">Platform Pembelajaran PKN SMP Kelas 8</p>
+    </div>
+    <div class="land-badges">
+      <span class="badge">📚 6 Bab PKN</span>
+      <span class="badge">🎯 Quiz Interaktif</span>
+      <span class="badge">🏆 Laporan Nilai</span>
+    </div>
+    <div class="land-cards">
+      <div class="land-card guru" onclick="showModal('modal-login','guru')">
+        <div class="icon">👩‍🏫</div>
+        <h3>Masuk sebagai Guru</h3>
+        <p>Kelola kelas & materi</p>
+      </div>
+      <div class="land-card murid" onclick="showModal('modal-login','murid')">
+        <div class="icon">🎒</div>
+        <h3>Masuk sebagai Murid</h3>
+        <p>Belajar & ikuti quiz</p>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.45);font-size:0.78rem;margin-top:1.5rem;position:relative;z-index:2;">Belum punya akun? Pilih peran di atas lalu daftar</p>
+  </div>
+  <div class="land-footer">
+    <strong>By Mahasiswa PPKn UNY 2024:</strong> Ayu, Fai, Fika, Risda &nbsp;🌺&nbsp; Universitas Negeri Yogyakarta
+  </div>
+</div>
+
+<!-- ===== MODAL LOGIN ===== -->
+<div class="overlay hidden" id="modal-login">
+  <div class="modal">
+    <div class="modal-logo">
+      <div class="icon" id="modal-role-icon">👩‍🏫</div>
+      <h2 id="modal-role-title">Masuk sebagai Guru</h2>
+      <p id="modal-role-sub">Platform PKN SMP Kelas 8</p>
+    </div>
+    <div id="step-email">
+      <div class="form-group">
+        <label>Alamat Email</label>
+        <input type="email" id="login-email" placeholder="contoh@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Minimal 6 karakter">
+      </div>
+      <button class="btn btn-primary" onclick="handleLogin()">🔐 Masuk</button>
+      <div class="modal-footer">
+        Belum punya akun? <button class="link-btn" onclick="switchToRegister()">Daftar sekarang</button>
+      </div>
+    </div>
+    <div id="step-otp" class="hidden">
+      <div id="otp-sending-msg" class="sending-otp hidden"><div class="dot-spin"><span></span><span></span><span></span></div> Mengirim OTP ke email Anda…</div>
+      <div id="otp-sent-msg" class="alert alert-info hidden">📩 Kode OTP telah dikirim ke <strong id="otp-target-email"></strong><br><span style="font-size:0.78rem;opacity:0.8;">Cek inbox atau folder spam. Untuk demo: lihat kode di bawah.</span></div>
+      <div class="form-group">
+        <label style="text-align:center;display:block;">Masukkan Kode OTP (6 digit)</label>
+        <div class="otp-boxes">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,1)" onkeydown="otpKeydown(event,1)" id="otp1" autocomplete="off">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,2)" onkeydown="otpKeydown(event,2)" id="otp2" autocomplete="off">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,3)" onkeydown="otpKeydown(event,3)" id="otp3" autocomplete="off">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,4)" onkeydown="otpKeydown(event,4)" id="otp4" autocomplete="off">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,5)" onkeydown="otpKeydown(event,5)" id="otp5" autocomplete="off">
+          <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" oninput="otpInput(this,6)" onkeydown="otpKeydown(event,6)" id="otp6" autocomplete="off">
+        </div>
+      </div>
+      <!-- OTP hint removed: kode dikirim ke email, tidak ditampilkan di UI -->
+      <button class="btn btn-primary" onclick="verifyOTP()">✅ Verifikasi & Masuk</button>
+      <div style="text-align:center;margin-top:0.75rem;">
+        <button class="link-btn" onclick="resendOTP()" id="btn-resend">🔄 Kirim ulang OTP</button>
+        &nbsp;|&nbsp;
+        <button class="link-btn" onclick="backToEmail()">← Ganti email</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-login')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL REGISTER ===== -->
+<div class="overlay hidden" id="modal-register">
+  <div class="modal">
+    <div class="modal-logo">
+      <div class="icon" id="reg-role-icon">👩‍🏫</div>
+      <h2>Daftar Akun Baru</h2>
+      <p id="reg-role-sub">Sebagai Guru</p>
+    </div>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="reg-name" placeholder="Nama lengkap Anda">
+    </div>
+    <div class="form-group">
+      <label>Alamat Email</label>
+      <input type="email" id="reg-email" placeholder="contoh@email.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="reg-pass" placeholder="Minimal 6 karakter">
+    </div>
+    <button class="btn btn-primary" onclick="handleRegister()">📩 Daftar & Verifikasi Email</button>
+    <div class="modal-footer">Sudah punya akun? <button class="link-btn" onclick="switchToLogin()">Masuk</button></div>
+    <div class="divider"></div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-register')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL PROFILE ===== -->
+<div class="overlay hidden" id="modal-profile">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <!-- Photo upload area -->
+    <div class="profile-photo-wrap" onclick="document.getElementById('photo-file-input').click()" title="Klik untuk ganti foto profil">
+      <div class="profile-avatar" id="profile-av-big" style="display:flex;">A</div>
+      <img id="profile-av-img" src="" alt="" class="prof-img" style="display:none;position:absolute;top:0;left:0;">
+      <div class="photo-edit-badge">✏️</div>
+    </div>
+    <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoUpload(event)">
+    <p style="text-align:center;font-size:0.73rem;color:var(--teks2);margin-bottom:0.75rem;">Klik foto untuk mengubah</p>
+    <div class="text-center mb1">
+      <h3 id="profile-name-disp" style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--biru)"></h3>
+      <p id="profile-email-disp" style="font-size:0.83rem;color:var(--teks2)"></p>
+      <span class="chip chip-blue mt1" id="profile-role-disp"></span>
+    </div>
+    <div class="divider"></div>
+    <h4 style="font-weight:700;margin-bottom:0.75rem;color:var(--teks)">✏️ Edit Profil</h4>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="edit-name" placeholder="Nama baru">
+    </div>
+    <div class="form-group">
+      <label>Password Baru (opsional)</label>
+      <input type="password" id="edit-pass" placeholder="Kosongkan jika tidak diganti">
+    </div>
+    <button class="btn btn-primary mb1" onclick="saveProfile()">Simpan Perubahan</button>
+    <button class="btn btn-danger" onclick="logout()">🚪 Keluar Akun</button>
+    <div class="divider"></div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-profile')" style="width:100%;">Tutup</button>
+  </div>
+</div>
+
+<!-- ===== MODAL BUAT KELAS ===== -->
+<div class="overlay hidden" id="modal-buat-kelas">
+  <div class="modal">
+    <div class="modal-logo"><div class="icon">🏫</div><h2>Buat Kelas Baru</h2></div>
+    <div class="form-group">
+      <label>Nama Kelas</label>
+      <input type="text" id="kelas-nama" placeholder="cth: Kelas 8A – PKN Genap">
+    </div>
+    <div class="form-group">
+      <label>Deskripsi (opsional)</label>
+      <input type="text" id="kelas-desc" placeholder="cth: Semester genap 2025/2026">
+    </div>
+    <button class="btn btn-primary mb1" onclick="buatKelas()">✅ Buat Kelas & Dapatkan Token</button>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-buat-kelas')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL BUAT QUIZ ===== -->
+<div class="overlay hidden" id="modal-buat-quiz">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-logo"><div class="icon">✏️</div><h2>Buat Quiz Baru</h2></div>
+    <div class="form-group">
+      <label>Judul Quiz</label>
+      <input type="text" id="quiz-judul" placeholder="cth: Quiz Bab 3 – Peraturan">
+    </div>
+    <div class="form-group">
+      <label>Bab / Topik</label>
+      <select id="quiz-bab">
+        <option value="">-- Pilih Bab --</option>
+        <option value="Bab 1">Bab 1 – Pancasila</option>
+        <option value="Bab 2">Bab 2 – UUD 1945</option>
+        <option value="Bab 3">Bab 3 – Peraturan Perundang-undangan</option>
+        <option value="Bab 4">Bab 4 – Kebangkitan Nasional</option>
+        <option value="Bab 5">Bab 5 – Sumpah Pemuda</option>
+        <option value="Bab 6">Bab 6 – Komitmen Kebangsaan</option>
+      </select>
+    </div>
+    <div id="custom-soal-list" style="max-height:320px;overflow-y:auto;padding-right:2px;"></div>
+    <button class="btn btn-outline btn-sm mb1" onclick="tambahSoalCustom()" style="width:100%;">➕ Tambah Soal</button>
+    <button class="btn btn-primary mb1" onclick="simpanQuizCustom()">✅ Simpan Quiz</button>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-buat-quiz')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH MATERI ===== -->
+<div class="overlay hidden" id="modal-upload-materi">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <div class="modal-logo"><div class="icon">📤</div><h2>Upload Materi Baru</h2></div>
+    <div class="form-group">
+      <label>Judul Materi</label>
+      <input type="text" id="materi-judul" placeholder="cth: Rangkuman Bab 3">
+    </div>
+    <div class="form-group">
+      <label>Bab</label>
+      <select id="materi-bab">
+        <option value="Bab 1">Bab 1 – Pancasila</option>
+        <option value="Bab 2">Bab 2 – UUD 1945</option>
+        <option value="Bab 3">Bab 3 – Peraturan Perundang-undangan</option>
+        <option value="Bab 4">Bab 4 – Kebangkitan Nasional</option>
+        <option value="Bab 5">Bab 5 – Sumpah Pemuda</option>
+        <option value="Bab 6">Bab 6 – Komitmen Kebangsaan</option>
+      </select>
+    </div>
+    <!-- Tab pilihan input -->
+    <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+      <button id="tab-tulis" onclick="switchMateriTab('tulis')" class="btn btn-primary btn-sm" style="flex:1;border-radius:8px;">✏️ Tulis Teks</button>
+      <button id="tab-file" onclick="switchMateriTab('file')" class="btn btn-outline btn-sm" style="flex:1;border-radius:8px;">📎 Upload File</button>
+      <button id="tab-link" onclick="switchMateriTab('link')" class="btn btn-outline btn-sm" style="flex:1;border-radius:8px;">🔗 Tempel Link</button>
+    </div>
+    <!-- Panel tulis teks -->
+    <div id="panel-tulis">
+      <div class="form-group">
+        <label>Isi Materi</label>
+        <textarea id="materi-isi" rows="5" placeholder="Tuliskan isi materi di sini..."></textarea>
+      </div>
+    </div>
+    <!-- Panel upload file -->
+    <div id="panel-file" style="display:none;">
+      <div style="border:2px dashed #C8C0B0;border-radius:12px;padding:1.5rem;text-align:center;background:var(--abu);cursor:pointer;" onclick="document.getElementById('materi-file-input').click();" id="file-drop-zone">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">📁</div>
+        <div style="font-weight:600;color:var(--biru);margin-bottom:0.25rem;">Klik untuk pilih file</div>
+        <div style="font-size:0.78rem;color:var(--teks2);">PDF, Word (.docx), PowerPoint (.pptx), Gambar, TXT</div>
+        <div style="font-size:0.75rem;color:var(--teks2);margin-top:0.25rem;">atau seret & jatuhkan file di sini</div>
+      </div>
+      <input type="file" id="materi-file-input" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.gif" style="display:none;" onchange="handleMateriFile(event)">
+      <div id="file-preview" style="display:none;margin-top:0.75rem;background:#EBF3FB;border-radius:10px;padding:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span id="file-icon" style="font-size:1.5rem;">📄</span>
+          <div>
+            <div id="file-name" style="font-weight:600;font-size:0.88rem;color:var(--biru);"></div>
+            <div id="file-size" style="font-size:0.75rem;color:var(--teks2);"></div>
+          </div>
+          <button onclick="clearMateriFile()" style="margin-left:auto;background:none;border:none;color:var(--merah);cursor:pointer;font-size:1rem;">✕</button>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;">
+        <div style="font-size:0.78rem;color:var(--teks2);margin-bottom:0.4rem;">💡 Atau tempel link dari Google Drive / OneDrive:</div>
+        <input type="text" id="materi-drive-link" placeholder="https://drive.google.com/..." style="width:100%;border:2px solid #E8E4DF;border-radius:10px;padding:0.6rem 0.85rem;font-size:0.85rem;outline:none;background:var(--abu);" onfocus="this.style.borderColor='var(--biru2)';this.style.background='#fff'" onblur="this.style.borderColor='#E8E4DF'">
+      </div>
+    </div>
+    <!-- Panel link/URL -->
+    <div id="panel-link" style="display:none;">
+      <div class="form-group">
+        <label>Link Materi (YouTube, Google Drive, dll.)</label>
+        <input type="url" id="materi-link" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Deskripsi singkat (opsional)</label>
+        <textarea id="materi-link-desc" rows="3" placeholder="Deskripsi singkat tentang materi ini..."></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary mb1" onclick="simpanMateri()">✅ Simpan Materi</button>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-upload-materi')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL GABUNG KELAS (MURID) ===== -->
+<div class="overlay hidden" id="modal-gabung-kelas">
+  <div class="modal">
+    <div class="modal-logo"><div class="icon">🚀</div><h2>Gabung Kelas</h2></div>
+    <div class="alert alert-info">Masukkan kode kelas yang diberikan oleh gurumu</div>
+    <div id="available-classes-info" style="margin-bottom:0.75rem;display:none;">
+      <div style="font-size:0.8rem;font-weight:600;color:var(--biru);margin-bottom:0.4rem;">📋 Kelas yang tersedia:</div>
+      <div id="available-classes-list" style="max-height:120px;overflow-y:auto;"></div>
+    </div>
+    <div class="form-group">
+      <label>Kode Token Kelas</label>
+      <input type="text" id="token-kelas-input" placeholder="cth: KLS-A1B2" style="letter-spacing:3px;font-weight:700;text-align:center;" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <button class="btn btn-primary mb1" onclick="gabungKelas()">🏫 Gabung Kelas</button>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-gabung-kelas')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL TOKEN QUIZ (MURID) ===== -->
+<div class="overlay hidden" id="modal-token-quiz">
+  <div class="modal">
+    <div class="modal-logo"><div class="icon">🎯</div><h2>Ikuti Quiz</h2></div>
+    <div class="alert alert-info">Masukkan kode quiz yang diberikan oleh gurumu</div>
+    <div id="available-quiz-sessions" style="margin-bottom:0.75rem;display:none;">
+      <div style="font-size:0.8rem;font-weight:600;color:var(--biru);margin-bottom:0.4rem;">🎯 Sesi quiz aktif dari gurumu:</div>
+      <div id="available-quiz-list" style="max-height:130px;overflow-y:auto;"></div>
+    </div>
+    <div class="form-group">
+      <label>Kode Token Quiz</label>
+      <input type="text" id="token-quiz-input" placeholder="cth: QZ-X9Y7" style="letter-spacing:3px;font-weight:700;text-align:center;" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <button class="btn btn-primary mb1" onclick="mulaiQuizDenganToken()">🚀 Mulai Quiz</button>
+    <button class="btn btn-outline btn-sm" onclick="closeModal('modal-token-quiz')" style="width:100%;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="ticon">🏝️</span>
+      <h1>Jelajah <span>Nusantara</span></h1>
+    </div>
+    <div class="topbar-right">
+      <span id="fb-status" style="font-size:0.65rem;color:rgba(255,255,255,0.5);display:none;">⚡ Real-time</span>
+      <span class="role-badge" id="topbar-role">Guru</span>
+      <div class="avatar" id="topbar-avatar" onclick="openProfile()">A</div>
+      <img id="topbar-avatar-photo" src="" alt="" class="topbar-avatar-img" onclick="openProfile()" style="display:none;">
+    </div>
+  </div>
+
+  <div class="main-content" id="main-content">
+    <!-- content injected by JS -->
+  </div>
+
+  <nav class="bottomnav" id="bottomnav">
+    <!-- injected by JS -->
+  </nav>
+</div>
+
+<script>
+// ===================== DATA STORE (Firebase + localStorage hybrid) =====================
+const LS_KEY = 'jn_db';
+const USE_FB = !!_rtdb;
+
+function _lsLoad() { try { return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); } catch(e){return{};} }
+function _lsSave() { try { localStorage.setItem(LS_KEY, JSON.stringify(db)); } catch(e){} }
+function _toObj(x) {
+  if (!x) return {};
+  if (Array.isArray(x)) { const o={}; x.forEach(i=>{ if(i&&i.id) o[i.id]=i; }); return o; }
+  return typeof x==='object' ? x : {};
+}
+const _arr = o => o ? Object.values(o) : [];
+function _ekey(email) { return (email||'').replace(/\./g,'_').replace(/@/g,'__at__'); }
+
+let db = { users:{}, kelas:{}, materi:{}, quiz:{}, nilai:{}, sesiQuiz:{} };
+(function(){
+  const s = _lsLoad();
+  db.users    = s.users    || {};
+  db.kelas    = _toObj(s.kelas);
+  db.materi   = _toObj(s.materi);
+  db.quiz     = _toObj(s.quiz);
+  db.nilai    = _toObj(s.nilai);
+  db.sesiQuiz = _toObj(s.sesiQuiz);
+})();
+
+function initFirebaseListeners() {
+  if (!USE_FB) return;
+  const badge = document.getElementById('fb-status');
+  if (badge) badge.style.display = 'inline';
+  _rtdb.ref('users').on('value', snap => { db.users=snap.val()||{}; _lsSave(); });
+  ['kelas','materi','quiz','nilai','sesiQuiz'].forEach(col => {
+    _rtdb.ref(col).on('value', snap => {
+      db[col] = snap.val()||{};
+      _lsSave();
+      if (currentUser) render();
+    });
+  });
+}
+async function _fbSet(path, data)   { if (USE_FB) await _rtdb.ref(path).set(data); }
+async function _fbUpd(path, data)   { if (USE_FB) await _rtdb.ref(path).update(data); }
+async function _fbDel(path)         { if (USE_FB) await _rtdb.ref(path).remove(); }
+
+// Pre-load bawaan materi dari 6 bab
+const MATERI_BAWAAN = [
+  {
+    id:'m1', bab:'Bab 1', judul:'Memahami Kedudukan dan Fungsi Pancasila',
+    type:'bawaan',
+    isi:`<h3>A. Arti Kedudukan dan Fungsi Pancasila</h3>
+<p>Pancasila merupakan dasar negara Indonesia yang memiliki peran sangat penting dalam kehidupan berbangsa dan bernegara. Secara etimologis, istilah Pancasila berasal dari bahasa Sanskerta: <em>"panca"</em> berarti lima dan <em>"sila"</em> berarti dasar/aturan tingkah laku.</p>
+<div class="highlight">Pancasila pertama kali diperkenalkan oleh Ir. Soekarno dalam sidang BPUPKI pada 1 Juni 1945 dan disahkan sebagai dasar negara pada 18 Agustus 1945.</div>
+<h3>B. Kedudukan Pancasila</h3>
+<p><strong>Jiwa Bangsa</strong> — sumber semangat kehidupan berbangsa. <br><strong>Kepribadian Bangsa</strong> — ciri khas yang membedakan Indonesia. <br><strong>Sumber Hukum</strong> — semua peraturan harus bersumber dari Pancasila. <br><strong>Perjanjian Luhur</strong> — disepakati para pendiri bangsa.</p>
+<h3>C. Nilai-Nilai Pancasila</h3>
+<p>1. <strong>Ketuhanan</strong> – beriman dan bertakwa. <br>2. <strong>Kemanusiaan</strong> – menghargai sesama. <br>3. <strong>Persatuan</strong> – menjaga keutuhan bangsa. <br>4. <strong>Kerakyatan</strong> – musyawarah mufakat. <br>5. <strong>Keadilan</strong> – keseimbangan hak dan kewajiban.</p>`
+  },
+  {
+    id:'m2', bab:'Bab 2', judul:'Menumbuhkan Kesadaran terhadap UUD 1945',
+    type:'bawaan',
+    isi:`<h3>A. Kedudukan UUD 1945</h3>
+<p>UUD 1945 merupakan hukum dasar tertulis tertinggi dalam sistem hukum Indonesia. Semua peraturan harus sesuai dengan UUD 1945.</p>
+<h3>B. Pembukaan UUD 1945</h3>
+<div class="highlight">Pembukaan UUD 1945 memuat 4 alinea: anti penjajahan, perjuangan kemerdekaan, berkat rahmat Tuhan, dan tujuan negara beserta Pancasila.</div>
+<p><strong>Tujuan Negara</strong> (Alinea ke-4): melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.</p>
+<h3>C. Hubungan Proklamasi & UUD 1945</h3>
+<p>Proklamasi adalah pernyataan singkat kemerdekaan, sedangkan Pembukaan UUD 1945 adalah penjabaran makna kemerdekaan tersebut. Keduanya saling melengkapi.</p>`
+  },
+  {
+    id:'m3', bab:'Bab 3', judul:'Memaknai Peraturan Perundang-undangan',
+    type:'bawaan',
+    isi:`<h3>A. Pengertian dan Tujuan Hukum</h3>
+<p>Hukum adalah seperangkat aturan yang dibuat oleh lembaga berwenang dan bersifat mengikat seluruh masyarakat. Pelanggaran hukum dikenakan sanksi.</p>
+<div class="highlight">Tujuan hukum: menciptakan ketertiban, keadilan, dan perlindungan bagi seluruh masyarakat.</div>
+<h3>B. Tata Urutan Perundang-undangan</h3>
+<p>1. UUD 1945 (tertinggi) <br>2. Undang-Undang / Perpu <br>3. Peraturan Pemerintah <br>4. Peraturan Presiden <br>5. Peraturan Daerah</p>
+<h3>C. Pentingnya Taat Hukum</h3>
+<p>Ketaatan hukum bukan karena takut sanksi, tapi karena kesadaran bahwa hukum dibuat untuk kebaikan bersama. Contoh: memakai helm, tertib berlalu lintas.</p>`
+  },
+  {
+    id:'m4', bab:'Bab 4', judul:'Semangat Kebangkitan Nasional',
+    type:'bawaan',
+    isi:`<h3>A. Latar Belakang Kebangkitan Nasional</h3>
+<p>Sebelum 1908, perjuangan bersifat kedaerahan dan mudah dipatahkan penjajah. Munculnya golongan terpelajar mendorong persatuan nasional.</p>
+<div class="highlight">Budi Utomo (1908) adalah organisasi pertama yang menandai awal Kebangkitan Nasional — perjuangan terorganisir pertama melawan penjajahan.</div>
+<h3>B. Makna Kebangkitan Nasional</h3>
+<p>Tumbuhnya kesadaran persatuan, pentingnya pendidikan, dan semangat nasionalisme. Perbedaan suku/agama/budaya bukan penghalang untuk bersatu.</p>`
+  },
+  {
+    id:'m5', bab:'Bab 5', judul:'Sumpah Pemuda dalam Bingkai Bhinneka Tunggal Ika',
+    type:'bawaan',
+    isi:`<h3>A. Latar Belakang Sumpah Pemuda</h3>
+<p>Organisasi pemuda (Jong Java, Jong Sumatra, dll.) mulai bermunculan awal abad ke-20. Kongres Pemuda II (28 Oktober 1928) menghasilkan Sumpah Pemuda.</p>
+<h3>B. Isi Sumpah Pemuda</h3>
+<div class="highlight">1. Satu Tanah Air: Indonesia <br>2. Satu Bangsa: Bangsa Indonesia <br>3. Satu Bahasa: Bahasa Indonesia</div>
+<h3>C. Nilai-Nilai Sumpah Pemuda</h3>
+<p>Persatuan, toleransi, dan semangat kebangsaan. Selaras dengan semboyan <em>Bhinneka Tunggal Ika</em> — berbeda-beda tetapi tetap satu.</p>`
+  },
+  {
+    id:'m6', bab:'Bab 6', judul:'Memperkuat Komitmen Kebangsaan',
+    type:'bawaan',
+    isi:`<h3>A. Pengertian Komitmen Kebangsaan</h3>
+<p>Sikap setia dan cinta terhadap bangsa, diwujudkan dalam tindakan nyata, bukan hanya ucapan.</p>
+<h3>B. Bentuk Komitmen Kebangsaan</h3>
+<p>• Cinta tanah air <br>• Rela berkorban <br>• Menjaga persatuan & kesatuan <br>• Gotong royong <br>• Menaati peraturan</p>
+<div class="highlight">Di era globalisasi, komitmen kebangsaan menghadapi tantangan berupa pengaruh budaya asing dan menurunnya nasionalisme di kalangan generasi muda.</div>
+<h3>C. Upaya Memperkuat Komitmen</h3>
+<p>Melalui pendidikan, peran keluarga, dan pemanfaatan teknologi secara positif untuk menyebarkan nilai-nilai kebangsaan.</p>`
+  }
+];
+
+// Pre-load quiz bawaan dari 6 bab
+const QUIZ_BAWAAN = [
+  { id:'q1', bab:'Bab 1', judul:'Kuis Bab 1 – Pancasila', type:'bawaan', token:'QZ-PKN1', soal: [
+    {q:'Pancasila disahkan pada tanggal…',opts:['1 Juni 1945','17 Agustus 1945','18 Agustus 1945','20 Mei 1908'],ans:2},
+    {q:'Pancasila berasal dari bahasa…',opts:['Latin','Sanskerta','Yunani','Inggris'],ans:1},
+    {q:'Pancasila terdiri dari berapa sila?',opts:['3','4','5','6'],ans:2},
+    {q:'Pancasila sebagai dasar negara berarti…',opts:['Hiasan negara','Sumber hukum','Lagu negara','Cerita'],ans:1},
+    {q:'Nilai sila pertama adalah…',opts:['Persatuan','Keadilan','Ketuhanan','Kerakyatan'],ans:2},
+    {q:'Sila ketiga berbunyi…',opts:['Keadilan sosial','Persatuan Indonesia','Kemanusiaan','Kerakyatan'],ans:1},
+    {q:'Pancasila sebagai pandangan hidup berarti…',opts:['Hukum negara','Pedoman hidup','Peraturan','Adat'],ans:1},
+    {q:'Contoh penerapan sila kedua adalah…',opts:['Ibadah','Menghargai sesama','Musyawarah','Kerja bakti'],ans:1},
+    {q:'Sila keempat berisi tentang…',opts:['Persatuan','Keadilan','Musyawarah','Ketuhanan'],ans:2},
+    {q:'Sila kelima berkaitan dengan…',opts:['Persatuan','Keadilan','Ibadah','Musyawarah'],ans:1},
+    {q:'Pancasila sebagai jiwa bangsa berarti…',opts:['Simbol','Semangat','Hukum','Budaya'],ans:1},
+    {q:'Sila kedua berbunyi…',opts:['Ketuhanan','Kemanusiaan','Persatuan','Keadilan'],ans:1},
+    {q:'Contoh sila ketiga adalah…',opts:['Ibadah','Musyawarah','Menjaga persatuan','Adil'],ans:2},
+    {q:'Pancasila disepakati oleh…',opts:['DPR','Presiden','Pendiri bangsa','Rakyat'],ans:2},
+    {q:'Nilai keadilan terdapat pada sila ke…',opts:['1','2','4','5'],ans:3}
+  ]},
+  { id:'q2', bab:'Bab 2', judul:'Kuis Bab 2 – UUD 1945', type:'bawaan', token:'QZ-PKN2', soal: [
+    {q:'UUD 1945 merupakan…',opts:['Hukum dasar','Hukum biasa','Perda','Kebijakan'],ans:0},
+    {q:'UUD 1945 disahkan pada…',opts:['17 Agustus','18 Agustus','1 Juni','20 Mei'],ans:1},
+    {q:'Bagian penting UUD adalah…',opts:['Pembukaan','Cerita','Lagu','Gambar'],ans:0},
+    {q:'Pembukaan UUD tidak dapat…',opts:['Dibaca','Diubah','Dipelajari','Dipahami'],ans:1},
+    {q:'Alinea pertama berisi…',opts:['Tujuan negara','Anti penjajahan','Hukum','Sistem'],ans:1},
+    {q:'UUD adalah hukum…',opts:['Tertinggi','Rendah','Daerah','Lokal'],ans:0},
+    {q:'Fungsi UUD adalah…',opts:['Pedoman negara','Hiburan','Hiasan','Cerita'],ans:0},
+    {q:'Hak warga diatur dalam…',opts:['UUD','Budaya','Adat','Tradisi'],ans:0},
+    {q:'Tujuan negara terdapat pada…',opts:['Alinea 4','Alinea 1','Alinea 2','Alinea 3'],ans:0},
+    {q:'Alinea ketiga berisi…',opts:['Tujuan','Rahmat Tuhan','Hukum','Persatuan'],ans:1},
+    {q:'Proklamasi adalah…',opts:['Pernyataan kemerdekaan','Lagu','Cerita','Hukum'],ans:0},
+    {q:'UUD melindungi…',opts:['Hak warga','Harta','Budaya','Tradisi'],ans:0},
+    {q:'Pembukaan berisi…',opts:['Dasar negara','Lagu','Cerita','Gambar'],ans:0},
+    {q:'UUD digunakan untuk…',opts:['Pedoman','Hiburan','Hiasan','Cerita'],ans:0},
+    {q:'UUD berlaku untuk…',opts:['Semua warga','Pemerintah saja','DPR','Presiden'],ans:0}
+  ]},
+  { id:'q3', bab:'Bab 3', judul:'Kuis Bab 3 – Peraturan Perundang-undangan', type:'bawaan', token:'QZ-PKN3', soal: [
+    {q:'Hukum adalah…',opts:['Cerita','Lagu','Aturan','Gambar'],ans:2},
+    {q:'Tujuan hukum adalah…',opts:['Hiburan','Ketertiban','Cerita','Hiasan'],ans:1},
+    {q:'Hukum bersifat…',opts:['Bebas','Mengikat','Santai','Tidak jelas'],ans:1},
+    {q:'Pelanggaran hukum mendapat…',opts:['Hadiah','Sanksi','Bonus','Pujian'],ans:1},
+    {q:'UUD 1945 berada di tingkat…',opts:['Rendah','Tengah','Tertinggi','Daerah'],ans:2},
+    {q:'Ketaatan hukum berarti…',opts:['Melanggar','Mematuhi','Menghindari','Membuat aturan'],ans:1},
+    {q:'Contoh taat hukum adalah…',opts:['Melanggar lampu merah','Tidak pakai helm','Memakai helm','Ngebut'],ans:2},
+    {q:'Hukum melindungi…',opts:['Semua orang','Orang kaya','Pemerintah','Pejabat'],ans:0},
+    {q:'Tata urutan hukum bertujuan…',opts:['Kekacauan','Keteraturan','Kebebasan','Permainan'],ans:1},
+    {q:'Tanpa hukum masyarakat akan…',opts:['Tertib','Kacau','Aman','Damai'],ans:1},
+    {q:'Hukum dibuat oleh…',opts:['Lembaga berwenang','Siswa','Teman','Orang tua'],ans:0},
+    {q:'Fungsi hukum adalah…',opts:['Hiburan','Ketertiban','Cerita','Lagu'],ans:1},
+    {q:'Taat hukum menunjukkan…',opts:['Disiplin','Malas','Bebas','Ceroboh'],ans:0},
+    {q:'Peraturan harus sesuai…',opts:['UUD','Teman','Guru','Orang tua'],ans:0},
+    {q:'Hukum bersifat (wajib/opsional)?',opts:['Sukarela','Wajib','Opsional','Bebas'],ans:1}
+  ]},
+  { id:'q4', bab:'Bab 4', judul:'Kuis Bab 4 – Kebangkitan Nasional', type:'bawaan', token:'QZ-PKN4', soal: [
+    {q:'Kebangkitan Nasional terjadi tahun…',opts:['1945','1928','1908','2000'],ans:2},
+    {q:'Organisasi pertama adalah…',opts:['Budi Utomo','OSIS','Pramuka','DPR'],ans:0},
+    {q:'Sebelum 1908 perjuangan bersifat…',opts:['Nasional','Kedaerahan','Global','Modern'],ans:1},
+    {q:'Tujuan kebangkitan adalah…',opts:['Hiburan','Kemerdekaan','Cerita','Lagu'],ans:1},
+    {q:'Faktor kebangkitan adalah…',opts:['Pendidikan','Bermain','Santai','Liburan'],ans:0},
+    {q:'Tokoh kebangkitan adalah…',opts:['Soetomo','Ronaldo','Messi','Jokowi'],ans:0},
+    {q:'Kebangkitan menumbuhkan…',opts:['Persatuan','Perpecahan','Konflik','Kebencian'],ans:0},
+    {q:'Nasionalisme berarti…',opts:['Cinta tanah air','Benci','Acuh','Tidak peduli'],ans:0},
+    {q:'Perjuangan sebelumnya gagal karena…',opts:['Bersatu','Terpisah','Kuat','Modern'],ans:1},
+    {q:'Kebangkitan berasal dari…',opts:['Kesadaran','Paksaan','Hukuman','Perintah'],ans:0},
+    {q:'Nilai kebangkitan adalah…',opts:['Persatuan','Perpecahan','Egois','Malas'],ans:0},
+    {q:'Pendidikan membuat…',opts:['Bodoh','Sadar','Malas','Bingung'],ans:1},
+    {q:'Tujuan akhir kebangkitan adalah…',opts:['Kemerdekaan','Hiburan','Cerita','Lagu'],ans:0},
+    {q:'Organisasi membantu…',opts:['Persatuan','Perpecahan','Konflik','Kebencian'],ans:0},
+    {q:'Perjuangan modern bersifat…',opts:['Terorganisir','Acak','Santai','Bebas'],ans:0}
+  ]},
+  { id:'q5', bab:'Bab 5', judul:'Kuis Bab 5 – Sumpah Pemuda', type:'bawaan', token:'QZ-PKN5', soal: [
+    {q:'Sumpah Pemuda terjadi tahun…',opts:['1945','1928','1908','2000'],ans:1},
+    {q:'Isi sumpah ada berapa?',opts:['2','3','4','5'],ans:1},
+    {q:'Satu tanah air berarti…',opts:['Banyak','Satu Indonesia','Terpisah','Bebas'],ans:1},
+    {q:'Bahasa persatuan adalah…',opts:['Jawa','Sunda','Indonesia','Inggris'],ans:2},
+    {q:'Sumpah Pemuda dihasilkan dalam…',opts:['Kongres','Rapat kelas','Sekolah','DPR'],ans:0},
+    {q:'Nilai utama Sumpah Pemuda adalah…',opts:['Persatuan','Perpecahan','Konflik','Egois'],ans:0},
+    {q:'Tujuan sumpah adalah…',opts:['Bersatu','Berpisah','Konflik','Bebas'],ans:0},
+    {q:'Bhinneka Tunggal Ika berarti…',opts:['Sama semua','Berbeda tapi satu','Terpisah','Bebas'],ans:1},
+    {q:'Nilai toleransi berarti…',opts:['Menghargai','Membenci','Melawan','Menghindar'],ans:0},
+    {q:'Sumpah Pemuda menekankan…',opts:['Persatuan','Perpecahan','Konflik','Egois'],ans:0},
+    {q:'Bahasa Indonesia digunakan untuk…',opts:['Persatuan','Perpecahan','Konflik','Egois'],ans:0},
+    {q:'Nilai nasionalisme berarti…',opts:['Cinta tanah air','Benci','Acuh','Bebas'],ans:0},
+    {q:'Perbedaan harus…',opts:['Dihormati','Dihina','Dihindari','Dilawan'],ans:0},
+    {q:'Pemuda berperan dalam…',opts:['Kemerdekaan','Hiburan','Cerita','Lagu'],ans:0},
+    {q:'Sumpah Pemuda penting karena…',opts:['Persatuan','Hiburan','Cerita','Lagu'],ans:0}
+  ]},
+  { id:'q6', bab:'Bab 6', judul:'Kuis Bab 6 – Komitmen Kebangsaan', type:'bawaan', token:'QZ-PKN6', soal: [
+    {q:'Komitmen kebangsaan adalah…',opts:['Cinta negara','Benci','Acuh','Bebas'],ans:0},
+    {q:'Contoh komitmen adalah…',opts:['Gotong royong','Bertengkar','Malas','Egois'],ans:0},
+    {q:'Cinta tanah air berarti…',opts:['Bangga','Malu','Benci','Acuh'],ans:0},
+    {q:'Rela berkorban berarti…',opts:['Egois','Mendahulukan bangsa','Malas','Bebas'],ans:1},
+    {q:'Gotong royong berarti…',opts:['Kerja sama','Sendiri','Malas','Egois'],ans:0},
+    {q:'Komitmen menjaga…',opts:['Persatuan','Perpecahan','Konflik','Egois'],ans:0},
+    {q:'Tantangan globalisasi adalah…',opts:['Budaya asing','Persatuan','Gotong royong','Kerja sama'],ans:0},
+    {q:'Cara memperkuat komitmen adalah…',opts:['Pendidikan','Malas','Acuh','Bebas'],ans:0},
+    {q:'Sikap nasionalisme berarti…',opts:['Cinta tanah air','Benci','Acuh','Bebas'],ans:0},
+    {q:'Budaya harus…',opts:['Dilestarikan','Dihapus','Dilupakan','Dihindari'],ans:0},
+    {q:'Komitmen terlihat dari…',opts:['Tindakan','Kata saja','Cerita','Lagu'],ans:0},
+    {q:'Menjaga persatuan berarti…',opts:['Bersatu','Berpisah','Konflik','Egois'],ans:0},
+    {q:'Warga negara harus…',opts:['Bertanggung jawab','Malas','Acuh','Bebas'],ans:0},
+    {q:'Contoh cinta tanah air adalah…',opts:['Bangga budaya','Malu','Benci','Acuh'],ans:0},
+    {q:'Tujuan komitmen adalah…',opts:['Persatuan','Perpecahan','Konflik','Egois'],ans:0}
+  ]}
+];
+
+// ===================== STATE =====================
+let currentUser = null;
+let currentRole = 'guru'; // 'guru' | 'murid'
+let currentOTP = '';
+let pendingEmail = '';
+let pendingRole = '';
+let currentView = 'dashboard';
+let currentQuiz = null;
+let currentQuizIdx = 0;
+let currentQuizAnswers = [];
+let quizToken = '';
+let viewingMateri = null;
+let _isGuruPreview = false;
+let _quizSubmitted = false;
+let currentSesiId = null;
+
+function saveDB() { _lsSave(); }
+
+// ===================== MODAL HELPERS =====================
+function showModal(id, role) {
+  if (role) {
+    currentRole = role;
+    const isGuru = role === 'guru';
+    document.getElementById('modal-role-icon').textContent = isGuru ? '👩‍🏫' : '🎒';
+    document.getElementById('modal-role-title').textContent = isGuru ? 'Masuk sebagai Guru' : 'Masuk sebagai Murid';
+    document.getElementById('modal-role-sub').textContent = 'Platform PKN SMP Kelas 8';
+    document.getElementById('step-email').classList.remove('hidden');
+    document.getElementById('step-otp').classList.add('hidden');
+  }
+  document.getElementById(id).classList.remove('hidden');
+}
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function switchToRegister() {
+  closeModal('modal-login');
+  const isGuru = currentRole === 'guru';
+  document.getElementById('reg-role-icon').textContent = isGuru ? '👩‍🏫' : '🎒';
+  document.getElementById('reg-role-sub').textContent = 'Sebagai ' + (isGuru ? 'Guru' : 'Murid');
+  showModal('modal-register');
+}
+function switchToLogin() {
+  closeModal('modal-register');
+  showModal('modal-login', currentRole);
+}
+
+// ===================== AUTH =====================
+function generateOTP() { return Math.floor(100000 + Math.random() * 900000).toString(); }
+function generateToken(prefix) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let t = prefix + '-';
+  for (let i = 0; i < 4; i++) t += chars[Math.floor(Math.random() * chars.length)];
+  return t;
+}
+
+// ---- Real Email OTP via EmailJS ----
+async function sendOTPEmail(toEmail, otpCode, toName) {
+  try {
+    const payload = {
+      service_id:    'service_8x8qhcb',
+      template_id:   'template_bupbx7p',
+      user_id:       'jhVBzm-QCkiKP-SGO',
+      template_params: {
+        to_email:  toEmail,
+        to_name:   toName || toEmail,
+        otp_code:  otpCode,
+        message:   'Kode OTP Anda untuk mendaftar di Jelajah Nusantara: ' + otpCode + '. Berlaku 10 menit.',
+        app_name:  'Jelajah Nusantara'
+      }
+    };
+    const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!resp.ok) console.warn('EmailJS resp:', resp.status, await resp.text().catch(()=>''));
+    return resp.ok;
+  } catch(e) { console.error('sendOTPEmail error:', e); return false; }
+}
+
+// LOGIN: langsung masuk tanpa OTP (OTP hanya untuk registrasi baru)
+async function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (!email || !pass) { alert('Email dan password wajib diisi!'); return; }
+  if (!db.users[email]) { alert('Akun tidak ditemukan. Silakan daftar terlebih dahulu.'); return; }
+  if (db.users[email].password !== pass) { alert('Password salah!'); return; }
+  if (db.users[email].role !== currentRole) {
+    alert(`Akun ini terdaftar sebagai ${db.users[email].role}. Silakan pilih peran yang sesuai.`); return;
+  }
+  // Langsung masuk — tidak perlu OTP lagi untuk akun yang sudah terdaftar
+  currentUser = db.users[email];
+  closeModal('modal-login');
+  initApp();
+}
+
+// REGISTER: wajib verifikasi OTP sekali saat pertama daftar
+async function handleRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  if (!name || !email || !pass) { alert('Semua field wajib diisi!'); return; }
+  if (pass.length < 6) { alert('Password minimal 6 karakter!'); return; }
+  if (db.users[email]) { alert('Email sudah terdaftar. Silakan masuk.'); return; }
+  // Simpan sementara, aktifkan setelah OTP terverifikasi
+  db._pendingReg = { name, email, password: pass, role: currentRole };
+  pendingEmail = email;
+  closeModal('modal-register');
+  showModal('modal-login', currentRole);
+  // Pindah ke step OTP langsung
+  document.getElementById('step-email').classList.add('hidden');
+  document.getElementById('step-otp').classList.remove('hidden');
+  sendOTP();
+}
+
+async function sendOTP() {
+  currentOTP = generateOTP();
+  pendingRole = currentRole;
+
+  document.getElementById('step-email').classList.add('hidden');
+  document.getElementById('step-otp').classList.remove('hidden');
+  document.getElementById('otp-sending-msg').classList.remove('hidden');
+  document.getElementById('otp-sent-msg').classList.add('hidden');
+  document.getElementById('otp-demo-hint') && (document.getElementById('otp-demo-hint').style.display = 'none');
+  [1,2,3,4,5,6].forEach(i => {
+    const el = document.getElementById('otp'+i);
+    el.value = '';
+    el.classList.remove('filled');
+  });
+  document.getElementById('otp-target-email').textContent = pendingEmail;
+
+  const userName = db.users[pendingEmail]?.name || pendingEmail;
+  const sent = await sendOTPEmail(pendingEmail, currentOTP, userName);
+
+  document.getElementById('otp-sending-msg').classList.add('hidden');
+  document.getElementById('otp-sent-msg').classList.remove('hidden');
+  if (sent) {
+    document.getElementById('otp-sent-msg').innerHTML = `✅ OTP berhasil dikirim ke <strong>${pendingEmail}</strong><br><span style="font-size:0.78rem;opacity:0.8;">Cek inbox atau folder spam Anda.</span>`;
+  } else {
+    // Jika email gagal terkirim (misalnya belum konfigurasi EmailJS), tampilkan pesan tapi TIDAK tunjukkan OTP di UI
+    document.getElementById('otp-sent-msg').innerHTML = `📩 Kode OTP dikirim ke <strong>${pendingEmail}</strong><br><span style="font-size:0.78rem;opacity:0.8;">Jika tidak menerima email, hubungi guru/admin.</span>`;
+  }
+  document.getElementById('otp1').focus();
+}
+
+async function resendOTP() {
+  const btn = document.getElementById('btn-resend');
+  if (btn) btn.disabled = true;
+  await sendOTP();
+  setTimeout(() => { const b = document.getElementById('btn-resend'); if(b) b.disabled = false; }, 30000);
+}
+
+function otpInput(el, num) {
+  // Only allow digits
+  el.value = el.value.replace(/[^0-9]/g, '');
+  if (el.value.length === 1) {
+    el.classList.add('filled');
+    if (num < 6) document.getElementById('otp' + (num + 1)).focus();
+  } else if (el.value.length === 0) {
+    el.classList.remove('filled');
+  }
+}
+
+function otpKeydown(event, num) {
+  if (event.key === 'Backspace' && !event.target.value && num > 1) {
+    document.getElementById('otp' + (num - 1)).focus();
+  }
+  // Handle paste across boxes
+  if (event.key === 'v' && (event.ctrlKey || event.metaKey)) return;
+}
+
+// Handle paste on first OTP box — auto-fills all 6
+document.addEventListener('paste', function(e) {
+  const active = document.activeElement;
+  if (!active || !active.classList.contains('otp-box')) return;
+  const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+  if (pasted.length > 0) {
+    e.preventDefault();
+    pasted.split('').forEach((d, i) => {
+      const box = document.getElementById('otp'+(i+1));
+      if (box) { box.value = d; box.classList.add('filled'); }
+    });
+    const lastIdx = Math.min(pasted.length, 6);
+    const lastBox = document.getElementById('otp'+lastIdx);
+    if (lastBox) lastBox.focus();
+  }
+});
+
+async function verifyOTP() {
+  const entered = [1,2,3,4,5,6].map(i => document.getElementById('otp'+i).value).join('');
+  if (entered.length < 6) { alert('Masukkan 6 digit OTP terlebih dahulu!'); return; }
+  if (entered !== currentOTP) { alert('Kode OTP salah! Coba lagi.'); return; }
+  if (db._pendingReg && db._pendingReg.email === pendingEmail) {
+    const reg = db._pendingReg;
+    const userData = { name: reg.name, email: reg.email, password: reg.password, role: reg.role, createdAt: Date.now() };
+    db.users[reg.email] = userData;
+    db._pendingReg = null;
+    saveDB();
+    if (USE_FB) { try { await _rtdb.ref('users/' + _ekey(reg.email)).set(userData); } catch(e){} }
+  }
+  currentUser = db.users[pendingEmail];
+  closeModal('modal-login');
+  closeModal('modal-register');
+  initApp();
+}
+
+function backToEmail() {
+  document.getElementById('step-email').classList.remove('hidden');
+  document.getElementById('step-otp').classList.add('hidden');
+}
+
+function logout() {
+  currentUser = null; currentRole = 'guru';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  closeModal('modal-profile');
+}
+
+function openProfile() {
+  const photo = currentUser.photo;
+  const avBig = document.getElementById('profile-av-big');
+  const avImg = document.getElementById('profile-av-img');
+  if (photo) {
+    avBig.style.display = 'none';
+    avImg.src = photo;
+    avImg.style.display = 'block';
+  } else {
+    avBig.style.display = 'flex';
+    avBig.textContent = currentUser.name[0].toUpperCase();
+    avImg.style.display = 'none';
+  }
+  document.getElementById('profile-name-disp').textContent = currentUser.name;
+  document.getElementById('profile-email-disp').textContent = currentUser.email;
+  document.getElementById('profile-role-disp').textContent = currentUser.role === 'guru' ? '👩‍🏫 Guru' : '🎒 Murid';
+  document.getElementById('edit-name').value = currentUser.name;
+  document.getElementById('edit-pass').value = '';
+  showModal('modal-profile');
+}
+
+function handlePhotoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { alert('Ukuran foto maksimal 2MB!'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const dataUrl = e.target.result;
+    // Preview in modal
+    const avBig = document.getElementById('profile-av-big');
+    const avImg = document.getElementById('profile-av-img');
+    avBig.style.display = 'none';
+    avImg.src = dataUrl;
+    avImg.style.display = 'block';
+    // Temporarily store
+    document._pendingPhoto = dataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveProfile() {
+  const newName = document.getElementById('edit-name').value.trim();
+  const newPass = document.getElementById('edit-pass').value;
+  if (!newName) { alert('Nama tidak boleh kosong!'); return; }
+  const upd = { name: newName };
+  if (newPass && newPass.length >= 6) upd.password = newPass;
+  if (document._pendingPhoto) { upd.photo = document._pendingPhoto; document._pendingPhoto = null; }
+  Object.assign(db.users[currentUser.email], upd);
+  currentUser = db.users[currentUser.email];
+  saveDB();
+  if (USE_FB) { try { await _fbUpd('users/' + _ekey(currentUser.email), upd); } catch(e){} }
+  updateTopbarAvatar();
+  closeModal('modal-profile');
+  alert('Profil berhasil diperbarui!');
+}
+
+// ===================== APP INIT =====================
+function updateTopbarAvatar() {
+  const photo = currentUser.photo;
+  const avatarEl = document.getElementById('topbar-avatar');
+  const photoEl = document.getElementById('topbar-avatar-photo');
+  if (photo) {
+    avatarEl.style.display = 'none';
+    photoEl.src = photo;
+    photoEl.style.display = 'block';
+  } else {
+    avatarEl.style.display = 'flex';
+    avatarEl.textContent = currentUser.name[0].toUpperCase();
+    photoEl.style.display = 'none';
+  }
+}
+
+function initApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  updateTopbarAvatar();
+  document.getElementById('topbar-role').textContent = currentUser.role === 'guru' ? '👩‍🏫 Guru' : '🎒 Murid';
+  renderNav();
+  navigate('dashboard');
+}
+
+function renderNav() {
+  const nav = document.getElementById('bottomnav');
+  const isGuru = currentUser.role === 'guru';
+  if (isGuru) {
+    nav.innerHTML = `
+      <button class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+        <span class="nicon">🏠</span><span class="nlabel">Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="navigate('kelas')" id="nav-kelas">
+        <span class="nicon">🏫</span><span class="nlabel">Kelas</span>
+      </button>
+      <button class="nav-item" onclick="navigate('materi')" id="nav-materi">
+        <span class="nicon">📚</span><span class="nlabel">Materi</span>
+      </button>
+      <button class="nav-item" onclick="navigate('quiz')" id="nav-quiz">
+        <span class="nicon">🎯</span><span class="nlabel">Quiz</span>
+      </button>
+      <button class="nav-item" onclick="navigate('laporan')" id="nav-laporan">
+        <span class="nicon">📊</span><span class="nlabel">Laporan</span>
+      </button>`;
+  } else {
+    nav.innerHTML = `
+      <button class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+        <span class="nicon">🏠</span><span class="nlabel">Beranda</span>
+      </button>
+      <button class="nav-item" onclick="navigate('kelasku')" id="nav-kelasku">
+        <span class="nicon">🏫</span><span class="nlabel">Kelasku</span>
+      </button>
+      <button class="nav-item" onclick="navigate('materi')" id="nav-materi">
+        <span class="nicon">📚</span><span class="nlabel">Materi</span>
+      </button>
+      <button class="nav-item" onclick="navigate('quizku')" id="nav-quizku">
+        <span class="nicon">🎯</span><span class="nlabel">Quiz</span>
+      </button>`;
+  }
+}
+
+function navigate(view) {
+  currentView = view;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + view);
+  if (navEl) navEl.classList.add('active');
+  viewingMateri = null;
+  render();
+}
+
+function render() {
+  const mc = document.getElementById('main-content');
+  const isGuru = currentUser.role === 'guru';
+
+  if (isGuru) {
+    switch(currentView) {
+      case 'dashboard': mc.innerHTML = renderGuruDashboard(); break;
+      case 'kelas': mc.innerHTML = renderGuruKelas(); break;
+      case 'materi': mc.innerHTML = renderGuruMateri(); break;
+      case 'quiz': mc.innerHTML = renderGuruQuiz(); break;
+      case 'laporan': mc.innerHTML = renderGuruLaporan(); break;
+      default: mc.innerHTML = renderGuruDashboard();
+    }
+  } else {
+    switch(currentView) {
+      case 'dashboard': mc.innerHTML = renderMuridDashboard(); break;
+      case 'kelasku': mc.innerHTML = renderMuridKelas(); break;
+      case 'materi': mc.innerHTML = renderMuridMateri(); break;
+      case 'quizku': mc.innerHTML = renderMuridQuizku(); break;
+      default: mc.innerHTML = renderMuridDashboard();
+    }
+  }
+}
+
+// ===================== GURU VIEWS =====================
+function renderGuruDashboard() {
+  const myKelas = _arr(db.kelas).filter(k => k.guruEmail === currentUser.email);
+  const myQuiz = [...QUIZ_BAWAAN, ..._arr(db.quiz).filter(q => q.guruEmail === currentUser.email)];
+  const myNilai = _arr(db.nilai).filter(n => myKelas.some(k => k.id === n.kelasId) || myQuiz.some(q => q.token === n.quizToken));
+  const totalMurid = myKelas.reduce((s, k) => s + (k.murid||[]).length, 0);
+  return `
+    <h2 class="section-title">🏠 Selamat Datang, ${currentUser.name.split(' ')[0]}!</h2>
+    <div class="stat-grid">
+      <div class="stat-card gold"><div class="stat-num">${myKelas.length}</div><div class="stat-label">Kelas Aktif</div></div>
+      <div class="stat-card"><div class="stat-num">${totalMurid}</div><div class="stat-label">Total Murid</div></div>
+      <div class="stat-card green"><div class="stat-num">${myQuiz.length}</div><div class="stat-label">Quiz Tersedia</div></div>
+      <div class="stat-card red"><div class="stat-num">${myNilai.length}</div><div class="stat-label">Pengumpulan</div></div>
+    </div>
+    <h3 class="section-title" style="font-size:1.05rem;">⚡ Aksi Cepat</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;">
+      <button onclick="showModal('modal-upload-materi')" class="btn btn-primary" style="border-radius:12px;padding:0.9rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.85rem;">📤 Upload Materi</button>
+      <button onclick="showModal('modal-buat-quiz')" class="btn btn-gold" style="border-radius:12px;padding:0.9rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.85rem;">✏️ Buat Quiz</button>
+      <button onclick="showModal('modal-buat-kelas')" class="btn btn-success" style="border-radius:12px;padding:0.9rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.85rem;">🏫 Buat Kelas</button>
+      <button onclick="navigate('laporan')" class="btn btn-outline" style="border-radius:12px;padding:0.9rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.85rem;">📊 Laporan</button>
+    </div>
+    <h3 class="section-title" style="font-size:1.05rem;">🏫 Kelas Saya</h3>
+    ${myKelas.length === 0 ? `<div class="empty-state"><div class="eicon">🏫</div><p>Belum ada kelas. Buat kelas baru!</p></div>` :
+      myKelas.map(k => `<div class="card" style="cursor:pointer" onclick="navigate('kelas')">
+        <div class="card-header">
+          <div><div class="card-title">🏫 ${k.nama}</div><div class="card-sub">${k.desc||''}</div></div>
+          <span class="chip chip-blue">${(k.murid||[]).length} murid</span>
+        </div>
+        <div style="margin-top:0.5rem;">
+          <span style="font-size:0.78rem;color:var(--teks2);">Token: </span>
+          <strong style="color:var(--emas);font-size:0.9rem;letter-spacing:2px;">${k.token}</strong>
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+function renderGuruKelas() {
+  const myKelas = _arr(db.kelas).filter(k => k.guruEmail === currentUser.email);
+  return `
+    <div class="flex-between mb1">
+      <h2 class="section-title" style="margin-bottom:0;">🏫 Manajemen Kelas</h2>
+      <button class="btn btn-primary btn-sm" onclick="showModal('modal-buat-kelas')">+ Buat Kelas</button>
+    </div>
+    ${myKelas.length === 0 ? `<div class="empty-state"><div class="eicon">🏫</div><p>Belum ada kelas. Klik tombol di atas untuk membuat kelas baru.</p></div>` :
+      myKelas.map(k => `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏫 ${k.nama}</div>
+            <div class="card-sub">${k.desc||'–'}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="hapusKelas('${k.id}')">Hapus</button>
+        </div>
+        <div class="token-box" style="padding:0.85rem;margin:0.75rem 0 0.5rem;">
+          <div class="token-label">Token Gabung Kelas</div>
+          <div class="token-code" style="font-size:1.5rem;letter-spacing:4px;">${k.token}</div>
+          <div class="token-label">Bagikan ke murid agar bisa bergabung</div>
+        </div>
+        <div style="margin-top:0.75rem;">
+          <strong style="font-size:0.85rem;color:var(--teks);">👥 Murid (${(k.murid||[]).length})</strong>
+          ${(k.murid||[]).length === 0 ? `<p style="font-size:0.8rem;color:var(--teks2);margin-top:0.4rem;">Belum ada murid yang bergabung.</p>` :
+            `<div style="margin-top:0.5rem;">${(k.murid||[]).map(m => `
+              <div style="display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;border-bottom:1px solid #F0EDE8;">
+                <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;">${m.name[0]}</div>
+                <span style="font-size:0.85rem;font-weight:500;">${m.name}</span>
+                <span style="font-size:0.75rem;color:var(--teks2);margin-left:auto;">${m.email}</span>
+              </div>`).join('')}</div>`}
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+function renderGuruMateri() {
+  const allMateri = [...MATERI_BAWAAN, ..._arr(db.materi).filter(m => m.guruEmail === currentUser.email)];
+  if (viewingMateri) {
+    const m = allMateri.find(x => x.id === viewingMateri);
+    if (m) return `
+      <button class="back-btn" onclick="viewingMateri=null;render();">← Kembali ke Daftar</button>
+      <div class="card">
+        <span class="chip chip-blue mb1" style="margin-bottom:0.75rem;">${m.bab}</span>
+        <h2 style="font-family:'Playfair Display',serif;color:var(--biru);font-size:1.3rem;margin-bottom:1rem;">${m.judul}</h2>
+        <div class="materi-content">${m.isi}</div>
+        <div class="divider"></div>
+        <button class="btn btn-outline btn-sm" onclick="downloadMateri('${m.id}')">⬇️ Unduh sebagai PDF</button>
+      </div>`;
+  }
+  const babs = ['Bab 1','Bab 2','Bab 3','Bab 4','Bab 5','Bab 6'];
+  return `
+    <div class="flex-between mb1">
+      <h2 class="section-title" style="margin-bottom:0;">📚 Manajemen Materi</h2>
+      <button class="btn btn-primary btn-sm" onclick="showModal('modal-upload-materi')">+ Tambah</button>
+    </div>
+    ${babs.map(bab => {
+      const mats = allMateri.filter(m => m.bab === bab);
+      return `
+      <div style="margin-bottom:1rem;">
+        <div style="font-weight:700;font-size:0.85rem;color:var(--biru2);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">${bab}</div>
+        ${mats.map(m => `
+        <div class="card" style="cursor:pointer;padding:1rem;" onclick="viewingMateri='${m.id}';render();">
+          <div class="flex-between">
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">${m.judul}</div>
+              <div style="font-size:0.75rem;margin-top:0.2rem;">${m.type==='bawaan' ? '<span class="chip chip-green">Bawaan</span>' : '<span class="chip chip-gold">Tambahan</span>'}</div>
+            </div>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+              ${m.type!=='bawaan' ? `<button class="btn btn-danger btn-sm" onclick="event.stopPropagation();hapusMateri('${m.id}')">Hapus</button>` : ''}
+              <span style="color:var(--teks2);font-size:1.2rem;">›</span>
+            </div>
+          </div>
+        </div>`).join('') || `<div style="color:var(--teks2);font-size:0.82rem;padding:0.5rem 0;">–</div>`}
+      </div>`;
+    }).join('')}`;
+}
+
+function renderGuruQuiz() {
+  const bawaan = QUIZ_BAWAAN;
+  const custom = _arr(db.quiz).filter(q => q.guruEmail === currentUser.email);
+  function renderQuizCard(q, isBawaan) {
+    const sesiAktif = db.sesiQuiz && Object.values(db.sesiQuiz).find(s => s.quizId === q.id && s.guruEmail === currentUser.email && s.aktif);
+    const peserta = _arr(db.nilai).filter(n => n.quizId === q.id && sesiAktif && n.quizToken === sesiAktif.token);
+    const tokenDisplay = sesiAktif ? sesiAktif.token : '–';
+    return `
+    <div class="card" style="padding:1rem;" id="qcard-${q.id}">
+      <div class="flex-between">
+        <div>
+          <div style="font-weight:700;font-size:0.9rem;">${q.judul}</div>
+          <div style="font-size:0.78rem;color:var(--teks2);margin-top:0.2rem;">${q.soal.length} soal • ${q.bab||'–'}${isBawaan?' • <span class=\'chip chip-green\' style=\'font-size:0.7rem;\'>Bawaan</span>':''}</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:flex-end;">
+          ${!sesiAktif
+            ? `<button class="btn btn-gold btn-sm" onclick="mulaiSesiQuiz('${q.id}')">▶️ Mulai Sesi</button>`
+            : `<button class="btn btn-danger btn-sm" onclick="akhiriSesiQuiz('${q.id}')">⏹ Akhiri Sesi</button>`}
+          <button class="btn btn-outline btn-sm" onclick="guruMulaiQuiz('${q.id}')">👁 Preview</button>
+          ${!isBawaan ? `<button class="btn btn-danger btn-sm" onclick="hapusQuiz('${q.id}')">Hapus</button>` : ''}
+        </div>
+      </div>
+      ${sesiAktif ? `
+        <div style="margin-top:0.75rem;background:linear-gradient(135deg,var(--biru),#0D2440);border-radius:10px;padding:0.85rem;">
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.65);margin-bottom:0.2rem;">Token Sesi Aktif – bagikan ke murid</div>
+          <div style="font-size:1.5rem;letter-spacing:4px;color:#fff;font-weight:700;">${tokenDisplay}</div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+            <button class="btn btn-primary btn-sm" style="flex:1;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);" onclick="copyToken('${tokenDisplay}')">📋 Salin Token</button>
+          </div>
+        </div>
+        <div style="margin-top:0.5rem;">
+          <div style="font-size:0.78rem;font-weight:600;color:var(--biru);margin-bottom:0.4rem;">👥 Peserta yang sudah mengerjakan (${peserta.length})</div>
+          ${peserta.length === 0
+            ? '<div style="font-size:0.78rem;color:var(--teks2);">Belum ada murid yang mengumpulkan.</div>'
+            : peserta.map(n => `<div style="display:flex;justify-content:space-between;font-size:0.8rem;padding:0.3rem 0;border-bottom:1px solid #eee;">
+                <span>${n.muridName}</span>
+                <strong style="color:${n.score>=80?'var(--hijau)':n.score>=60?'var(--emas)':'var(--merah)'};">${n.score}</strong>
+              </div>`).join('')}
+        </div>` : ''}
+    </div>`;
+  }
+  return `
+    <div class="flex-between mb1">
+      <h2 class="section-title" style="margin-bottom:0;">🎯 Kelola Quiz</h2>
+      <button class="btn btn-primary btn-sm" onclick="showModal('modal-buat-quiz')">+ Buat Quiz</button>
+    </div>
+    <div class="alert alert-info" style="margin-bottom:1rem;">💡 Klik <strong>"▶️ Mulai Sesi"</strong> untuk membuat token dan membagikan ke murid. Token hanya aktif selama sesi berlangsung.</div>
+    <h4 style="font-weight:700;color:var(--biru);margin-bottom:0.75rem;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.5px;">Quiz Bawaan (6 Bab PKN)</h4>
+    ${bawaan.map(q => renderQuizCard(q, true)).join('')}
+    <div class="divider"></div>
+    <h4 style="font-weight:700;color:var(--biru);margin-bottom:0.75rem;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.5px;">Quiz Buatan Guru</h4>
+    ${custom.length === 0 ? '<div class="empty-state"><div class="eicon">✏️</div><p>Belum ada quiz buatan. Klik tombol "+ Buat Quiz" di atas.</p></div>' :
+      custom.map(q => renderQuizCard(q, false)).join('')}
+  `;
+}
+
+function renderGuruLaporan() {
+  const myQuizIds = [...QUIZ_BAWAAN, ..._arr(db.quiz).filter(q => q.guruEmail === currentUser.email)].map(q => q.id);
+  const mySesi = db.sesiQuiz ? Object.values(db.sesiQuiz).filter(s => s.guruEmail === currentUser.email) : [];
+  const mySesiTokens = mySesi.map(s => s.token);
+  // Nilai dari sesi guru ini
+  const myNilai = _arr(db.nilai).filter(n => myQuizIds.includes(n.quizId) || mySesiTokens.includes(n.quizToken));
+  const avg = myNilai.length ? Math.round(myNilai.reduce((s,n) => s + n.score, 0) / myNilai.length) : 0;
+
+  // Kelompokkan per quiz
+  const allQ = [...QUIZ_BAWAAN, ..._arr(db.quiz)];
+  const grupPerQuiz = {};
+  myNilai.forEach(n => {
+    const key = n.quizId || n.quizToken;
+    if (!grupPerQuiz[key]) grupPerQuiz[key] = { judul: n.quizJudul||n.quizToken, nilai: [] };
+    grupPerQuiz[key].nilai.push(n);
+  });
+
+  return `
+    <h2 class="section-title">📊 Laporan & Nilai</h2>
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-card"><div class="stat-num">${myNilai.length}</div><div class="stat-label">Pengumpulan</div></div>
+      <div class="stat-card gold"><div class="stat-num">${avg||'–'}</div><div class="stat-label">Rata-rata</div></div>
+      <div class="stat-card green"><div class="stat-num">${myNilai.filter(n=>n.score>=70).length}</div><div class="stat-label">Lulus (≥70)</div></div>
+    </div>
+    ${Object.keys(grupPerQuiz).length === 0
+      ? '<div class="empty-state"><div class="eicon">📭</div><p>Belum ada murid yang mengerjakan quiz.</p></div>'
+      : Object.values(grupPerQuiz).map(grp => {
+          const avg2 = Math.round(grp.nilai.reduce((s,n)=>s+n.score,0)/grp.nilai.length);
+          return `<div class="card" style="margin-bottom:0.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+              <div class="card-title" style="margin:0;">${grp.judul}</div>
+              <div style="text-align:right;"><div style="font-weight:700;font-size:1rem;color:var(--biru);">${avg2}</div><div style="font-size:0.7rem;color:var(--teks2);">rata-rata</div></div>
+            </div>
+            <div style="overflow-x:auto;"><table>
+              <thead><tr><th>Murid</th><th>Benar</th><th>Nilai</th><th>Waktu</th></tr></thead>
+              <tbody>
+              ${grp.nilai.sort((a,b)=>b.ts-a.ts).map(n => {
+                const scoreColor = n.score>=80?'var(--hijau)':n.score>=60?'var(--emas)':'var(--merah)';
+                return `<tr>
+                  <td><strong>${n.muridName}</strong><br><span style="font-size:0.7rem;color:var(--teks2);">${n.muridEmail}</span></td>
+                  <td style="font-size:0.82rem;">${n.benar}/${n.total}</td>
+                  <td><strong style="color:${scoreColor};font-size:1rem;">${n.score}</strong></td>
+                  <td style="font-size:0.72rem;color:var(--teks2);">${new Date(n.ts).toLocaleDateString('id-ID')}<br>${new Date(n.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</td>
+                </tr>`;
+              }).join('')}
+              </tbody>
+            </table></div>
+          </div>`;
+        }).join('')}
+  `;
+}
+
+// ===================== MURID VIEWS =====================
+function renderMuridDashboard() {
+  const myKelas = _arr(db.kelas).filter(k => (k.murid||[]).some(m => m.email === currentUser.email));
+  const myNilai = _arr(db.nilai).filter(n => n.muridEmail === currentUser.email);
+  const avg = myNilai.length ? Math.round(myNilai.reduce((s,n) => s + n.score, 0) / myNilai.length) : 0;
+  return `
+    <h2 class="section-title">🎒 Halo, ${currentUser.name.split(' ')[0]}!</h2>
+    <div class="stat-grid">
+      <div class="stat-card gold"><div class="stat-num">${myKelas.length}</div><div class="stat-label">Kelas Diikuti</div></div>
+      <div class="stat-card"><div class="stat-num">${myNilai.length}</div><div class="stat-label">Quiz Dikerjakan</div></div>
+      <div class="stat-card green"><div class="stat-num">${avg || '–'}</div><div class="stat-label">Rata-rata Nilai</div></div>
+      <div class="stat-card red"><div class="stat-num">${MATERI_BAWAAN.length + _arr(db.materi).length}</div><div class="stat-label">Materi Tersedia</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;">
+      <button onclick="showModal('modal-gabung-kelas')" class="btn btn-primary" style="border-radius:14px;padding:1rem;font-size:0.88rem;">🏫 Gabung Kelas</button>
+      <button onclick="showModal('modal-token-quiz')" class="btn btn-gold" style="border-radius:14px;padding:1rem;font-size:0.88rem;">🎯 Ikuti Quiz</button>
+    </div>
+    <h3 class="section-title" style="font-size:1rem;">📊 Nilai Terakhir</h3>
+    ${myNilai.length === 0 ? `<div class="empty-state"><div class="eicon">🎯</div><p>Belum ada nilai. Ikuti quiz dari gurumu!</p></div>` :
+      myNilai.slice(-3).reverse().map(n => {
+        const scoreColor = n.score >= 80 ? 'var(--hijau)' : n.score >= 60 ? 'var(--emas)' : 'var(--merah)';
+        return `<div class="card" style="padding:0.85rem;">
+          <div class="flex-between">
+            <div><div style="font-weight:600;font-size:0.88rem;">${n.quizJudul||n.quizToken}</div>
+            <div style="font-size:0.75rem;color:var(--teks2);">${new Date(n.ts).toLocaleDateString('id-ID')}</div></div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:${scoreColor};">${n.score}</div>
+          </div>
+        </div>`;
+      }).join('')}
+  `;
+}
+
+function renderMuridKelas() {
+  const myKelas = _arr(db.kelas).filter(k => (k.murid||[]).some(m => m.email === currentUser.email));
+  return `
+    <div class="flex-between mb1">
+      <h2 class="section-title" style="margin-bottom:0;">🏫 Kelas Saya</h2>
+      <button class="btn btn-primary btn-sm" onclick="showModal('modal-gabung-kelas')">+ Gabung</button>
+    </div>
+    ${myKelas.length === 0 ? `<div class="empty-state"><div class="eicon">🏫</div><p>Belum bergabung kelas. Minta token dari guru dan gabung!</p></div>` :
+      myKelas.map(k => {
+        const guru = db.users[k.guruEmail];
+        return `<div class="card">
+          <div class="card-title">🏫 ${k.nama}</div>
+          <div class="card-sub">${k.desc||''}</div>
+          <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--teks2);">
+            Guru: <strong>${guru?.name||k.guruEmail}</strong> • ${(k.murid||[]).length} murid
+          </div>
+          <button class="btn btn-danger btn-sm mt1" onclick="keluarKelas('${k.id}')">Keluar Kelas</button>
+        </div>`;
+      }).join('')}
+  `;
+}
+
+function renderMuridMateri() {
+  const allMateri = [...MATERI_BAWAAN, ..._arr(db.materi)];
+  if (viewingMateri) {
+    const m = allMateri.find(x => x.id === viewingMateri);
+    if (m) return `
+      <button class="back-btn" onclick="viewingMateri=null;render();">← Kembali</button>
+      <div class="card">
+        <span class="chip chip-blue" style="margin-bottom:0.75rem;display:inline-block;">${m.bab}</span>
+        <h2 style="font-family:'Playfair Display',serif;color:var(--biru);font-size:1.2rem;margin-bottom:1rem;">${m.judul}</h2>
+        <div class="materi-content">${m.isi}</div>
+        <div class="divider"></div>
+        <button class="btn btn-outline btn-sm" onclick="downloadMateri('${m.id}')">⬇️ Unduh sebagai PDF</button>
+      </div>`;
+  }
+  const babs = ['Bab 1','Bab 2','Bab 3','Bab 4','Bab 5','Bab 6'];
+  return `
+    <h2 class="section-title">📚 Kumpulan Materi</h2>
+    ${babs.map(bab => {
+      const mats = allMateri.filter(m => m.bab === bab);
+      return `
+      <div style="margin-bottom:1rem;">
+        <div style="font-weight:700;font-size:0.82rem;color:var(--biru2);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">${bab}</div>
+        ${mats.map(m => `
+        <div class="card" style="cursor:pointer;padding:1rem;" onclick="viewingMateri='${m.id}';render();">
+          <div class="flex-between">
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">${m.judul}</div>
+              <div style="font-size:0.75rem;color:var(--teks2);margin-top:0.2rem;">${m.type==='bawaan' ? '📖 Materi Bawaan' : '📝 Materi Tambahan'}</div>
+            </div>
+            <span style="color:var(--teks2);font-size:1.2rem;">›</span>
+          </div>
+        </div>`).join('') || `<div style="color:var(--teks2);font-size:0.82rem;padding:0.5rem 0;">–</div>`}
+      </div>`;
+    }).join('')}`;
+}
+
+function renderMuridQuizku() {
+  const myNilai = _arr(db.nilai).filter(n => n.muridEmail === currentUser.email);
+  return `
+    <h2 class="section-title">🎯 Quiz Saya</h2>
+    <button class="btn btn-primary mb1" onclick="showModal('modal-token-quiz')">🚀 Masukkan Token & Mulai Quiz</button>
+    <h4 style="font-weight:700;color:var(--teks);margin-bottom:0.75rem;font-size:0.88rem;">Riwayat Quiz</h4>
+    ${myNilai.length === 0 ? `<div class="empty-state"><div class="eicon">📭</div><p>Belum ada riwayat quiz. Minta token dari guru!</p></div>` :
+      myNilai.sort((a,b)=>b.ts-a.ts).map(n => {
+        const scoreColor = n.score >= 80 ? 'var(--hijau)' : n.score >= 60 ? 'var(--emas)' : 'var(--merah)';
+        const emoji = n.score >= 80 ? '🏆' : n.score >= 60 ? '👍' : '💪';
+        return `<div class="card" style="padding:1rem;">
+          <div class="flex-between">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${emoji} ${n.quizJudul||n.quizToken}</div>
+              <div style="font-size:0.75rem;color:var(--teks2);margin-top:0.2rem;">${new Date(n.ts).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:${scoreColor};line-height:1;">${n.score}</div>
+              <div style="font-size:0.7rem;color:var(--teks2);">/100</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+  `;
+}
+
+// ===================== QUIZ ENGINE =====================
+function renderQuizEngine() {
+  const mc = document.getElementById('main-content');
+  const q = currentQuiz.soal[currentQuizIdx];
+  const total = currentQuiz.soal.length;
+  const answered = currentQuizAnswers.filter(a => a !== null).length;
+  const pct = (answered / total * 100).toFixed(0);
+  // Indikator soal (titik navigasi)
+  const dots = currentQuiz.soal.map((_,i) => {
+    const a = currentQuizAnswers[i];
+    let dotStyle = 'display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 2px;cursor:pointer;';
+    if (i === currentQuizIdx) dotStyle += 'background:var(--biru);';
+    else if (a !== null) dotStyle += 'background:var(--emas);';
+    else dotStyle += 'background:#ccc;';
+    return `<span onclick="currentQuizIdx=${i};renderQuizEngine();" style="${dotStyle}" title="Soal ${i+1}"></span>`;
+  }).join('');
+
+  mc.innerHTML = `
+    <button class="back-btn" onclick="if(confirm('Yakin keluar dari quiz?')){currentQuiz=null;_quizSubmitted=false;render();}">✕ Keluar Quiz</button>
+    <div style="font-size:0.82rem;color:var(--teks2);margin-bottom:0.5rem;">${currentQuiz.judul}</div>
+    <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+    <div style="text-align:center;margin:0.4rem 0;">${dots}</div>
+    <div class="quiz-q-num">Soal ${currentQuizIdx + 1} dari ${total} • ${answered}/${total} terjawab</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((opt, i) => {
+        let cls = 'quiz-opt';
+        if (_quizSubmitted) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === currentQuizAnswers[currentQuizIdx]) cls += ' wrong';
+        } else if (currentQuizAnswers[currentQuizIdx] === i) {
+          cls += ' selected';
+        }
+        const disabled = _quizSubmitted ? 'disabled' : '';
+        return `<button class="${cls}" onclick="pilihJawaban(${i})" ${disabled}>${String.fromCharCode(65+i)}. ${opt}</button>`;
+      }).join('')}
+    </div>
+    ${_quizSubmitted && currentQuizAnswers[currentQuizIdx] !== null ? `
+      <div style="margin:0.5rem 0;padding:0.6rem 0.8rem;border-radius:8px;font-size:0.82rem;background:${currentQuizAnswers[currentQuizIdx]===q.ans?'#e8f5e9':'#fdecea'};color:${currentQuizAnswers[currentQuizIdx]===q.ans?'var(--hijau)':'var(--merah)'};">
+        ${currentQuizAnswers[currentQuizIdx]===q.ans?'✅ Jawaban benar!':'❌ Jawaban salah. Jawaban benar: '+String.fromCharCode(65+q.ans)+'. '+q.opts[q.ans]}
+      </div>` : ''}
+    <div class="quiz-nav">
+      ${currentQuizIdx > 0 ? `<button class="btn btn-outline" onclick="prevSoal()" style="flex:1;">← Sebelumnya</button>` : '<div style="flex:1;"></div>'}
+      ${!_quizSubmitted
+        ? (currentQuizIdx < total - 1
+            ? `<button class="btn btn-primary" onclick="nextSoal()" style="flex:2;">Selanjutnya →</button>`
+            : `<button class="btn btn-success" onclick="konfirmasiSelesai()" style="flex:2;">✅ Kumpulkan</button>`)
+        : (currentQuizIdx < total - 1
+            ? `<button class="btn btn-primary" onclick="nextSoal()" style="flex:2;">Selanjutnya →</button>`
+            : `<button class="btn btn-gold" onclick="tampilHasilQuiz()" style="flex:2;">🏆 Lihat Rekap Nilai</button>`)
+      }
+    </div>
+  `;
+}
+
+function konfirmasiSelesai() {
+  const total = currentQuiz.soal.length;
+  const answered = currentQuizAnswers.filter(a => a !== null).length;
+  const belum = total - answered;
+  if (belum > 0) {
+    if (!confirm(`Masih ada ${belum} soal yang belum dijawab. Tetap kumpulkan?`)) return;
+  } else {
+    if (!confirm('Kumpulkan semua jawaban? Jawaban tidak bisa diubah setelah dikumpulkan.')) return;
+  }
+  _quizSubmitted = true;
+  simpanHasilQuiz();
+  renderQuizEngine();
+}
+
+async function simpanHasilQuiz() {
+  if (_isGuruPreview) { _isGuruPreview = false; return; }
+  const total = currentQuiz.soal.length;
+  let benar = 0;
+  currentQuiz.soal.forEach((q, i) => { if (currentQuizAnswers[i] === q.ans) benar++; });
+  const score = Math.round((benar / total) * 100);
+  const nid = 'n' + Date.now();
+  const nilaiData = {
+    id: nid,
+    muridEmail: currentUser.email,
+    muridName: currentUser.name,
+    quizId: currentQuiz.id,
+    quizToken: quizToken || currentQuiz.token || '',
+    quizJudul: currentQuiz.judul,
+    benar, total, score,
+    jawaban: [...currentQuizAnswers],
+    ts: Date.now()
+  };
+  db.nilai[nid] = nilaiData;
+  saveDB();
+  if (USE_FB) { try { await _fbSet('nilai/' + nid, nilaiData); } catch(e){} }
+}
+
+function tampilHasilQuiz() {
+  const total = currentQuiz.soal.length;
+  let benar = 0;
+  currentQuiz.soal.forEach((q, i) => { if (currentQuizAnswers[i] === q.ans) benar++; });
+  const score = Math.round((benar / total) * 100);
+  const emoji = score >= 80 ? '🏆' : score >= 60 ? '👍' : '💪';
+  const colorClass = score >= 80 ? 'score-green' : score >= 60 ? 'score-gold' : 'score-red';
+  const msg = score >= 80 ? 'Luar biasa! Kamu sangat paham materi ini.' : score >= 60 ? 'Bagus! Terus belajar ya.' : 'Jangan menyerah! Pelajari lagi materinya.';
+  // Rekap per soal
+  const rekap = currentQuiz.soal.map((q,i) => {
+    const ja = currentQuizAnswers[i];
+    const ok = ja === q.ans;
+    return `<div style="display:flex;gap:0.5rem;align-items:flex-start;margin-bottom:0.4rem;font-size:0.8rem;">
+      <span style="color:${ok?'var(--hijau)':'var(--merah)'};font-weight:700;flex-shrink:0;">${ok?'✅':'❌'}</span>
+      <span><strong>S${i+1}.</strong> ${q.q}<br>
+      Jawabmu: <strong>${ja!==null?String.fromCharCode(65+ja)+'. '+q.opts[ja]:'—'}</strong>${!ok?` | Benar: <strong style="color:var(--hijau);">${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</strong>`:''}
+      </span>
+    </div>`;
+  }).join('');
+  const mc = document.getElementById('main-content');
+  mc.innerHTML = `
+    <div class="quiz-result">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">${emoji}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--teks);margin-bottom:0.5rem;">${currentQuiz.judul}</div>
+      <div class="quiz-score ${colorClass}">${score}</div>
+      <div style="font-size:0.9rem;color:var(--teks2);margin:0.5rem 0 0.25rem;">/100 • ${benar} dari ${total} benar</div>
+      <p style="color:var(--teks2);font-size:0.85rem;margin:0.75rem 0 1rem;">${msg}</p>
+      <div style="text-align:left;background:var(--abu);border-radius:10px;padding:0.85rem;margin-bottom:1rem;">${rekap}</div>
+      <button class="btn btn-primary" onclick="currentQuiz=null;_quizSubmitted=false;navigate('quizku')">Lihat Riwayat</button>
+    </div>`;
+}
+
+function pilihJawaban(idx) {
+  // Selalu bisa mengganti jawaban sebelum submit
+  currentQuizAnswers[currentQuizIdx] = idx;
+  renderQuizEngine();
+}
+function nextSoal() { if (currentQuizIdx < currentQuiz.soal.length - 1) { currentQuizIdx++; renderQuizEngine(); } }
+function prevSoal() { if (currentQuizIdx > 0) { currentQuizIdx--; renderQuizEngine(); } }
+
+// selesaiQuiz diganti dengan konfirmasiSelesai + tampilHasilQuiz
+
+// ===================== ACTIONS =====================
+async function buatKelas() {
+  const nama = document.getElementById('kelas-nama').value.trim();
+  const desc = document.getElementById('kelas-desc').value.trim();
+  if (!nama) { alert('Nama kelas wajib diisi!'); return; }
+  const kelas = {
+    id: 'k' + Date.now(), nama, desc,
+    guruEmail: currentUser.email, guruName: currentUser.name,
+    token: generateToken('KLS'),
+    murid: {}, createdAt: Date.now()
+  };
+  db.kelas[kelas.id] = kelas; saveDB();
+  if (USE_FB) { try { await _fbSet('kelas/' + kelas.id, kelas); } catch(e){} }
+  closeModal('modal-buat-kelas');
+  document.getElementById('kelas-nama').value = '';
+  document.getElementById('kelas-desc').value = '';
+  alert('Kelas "' + nama + '" berhasil dibuat!\nToken: ' + kelas.token + '\n\nBagikan token ke murid!');
+  navigate('kelas');
+}
+
+async function hapusKelas(id) {
+  if (!confirm('Hapus kelas ini?')) return;
+  delete db.kelas[id]; saveDB();
+  if (USE_FB) { try { await _fbDel('kelas/' + id); } catch(e){} }
+  render();
+}
+
+async function hapusMateri(id) {
+  if (!confirm('Hapus materi ini?')) return;
+  delete db.materi[id]; saveDB();
+  if (USE_FB) { try { await _fbDel('materi/' + id); } catch(e){} }
+  render();
+}
+
+async function hapusQuiz(id) {
+  if (!confirm('Hapus quiz ini?')) return;
+  delete db.quiz[id]; saveDB();
+  if (USE_FB) { try { await _fbDel('quiz/' + id); } catch(e){} }
+  render();
+}
+
+// ===================== TAB MATERI UPLOAD =====================
+let _materiFileData = null;
+function switchMateriTab(tab) {
+  ['tulis','file','link'].forEach(t => {
+    document.getElementById('panel-' + t).style.display = t === tab ? '' : 'none';
+    const btn = document.getElementById('tab-' + t);
+    btn.className = t === tab ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+    btn.style.flex = '1';
+    btn.style.borderRadius = '8px';
+  });
+}
+
+function handleMateriFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { alert('Ukuran file maksimal 10MB!'); return; }
+  _materiFileData = file;
+  // Preview
+  const icons = { 'pdf': '📕', 'doc': '📘', 'docx': '📘', 'ppt': '📙', 'pptx': '📙',
+    'txt': '📄', 'jpg': '🖼️', 'jpeg': '🖼️', 'png': '🖼️', 'gif': '🖼️' };
+  const ext = file.name.split('.').pop().toLowerCase();
+  document.getElementById('file-icon').textContent = icons[ext] || '📎';
+  document.getElementById('file-name').textContent = file.name;
+  document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
+  document.getElementById('file-preview').style.display = '';
+  document.getElementById('file-drop-zone').style.borderColor = 'var(--biru)';
+}
+
+function clearMateriFile() {
+  _materiFileData = null;
+  document.getElementById('materi-file-input').value = '';
+  document.getElementById('file-preview').style.display = 'none';
+  document.getElementById('file-drop-zone').style.borderColor = '#C8C0B0';
+}
+
+// Drag & drop support
+document.addEventListener('DOMContentLoaded', () => {
+  const dz = document.getElementById('file-drop-zone');
+  if (!dz) return;
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor='var(--biru2)'; dz.style.background='#EBF3FB'; });
+  dz.addEventListener('dragleave', () => { dz.style.borderColor='#C8C0B0'; dz.style.background='var(--abu)'; });
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.style.borderColor='#C8C0B0'; dz.style.background='var(--abu)';
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      document.getElementById('materi-file-input').files = e.dataTransfer.files;
+      handleMateriFile({ target: { files: [file] } });
+    }
+  });
+});
+
+async function simpanMateri() {
+  const judul = document.getElementById('materi-judul').value.trim();
+  const bab = document.getElementById('materi-bab').value;
+  if (!judul) { alert('Judul wajib diisi!'); return; }
+
+  // Tentukan panel aktif
+  const panelTulis = document.getElementById('panel-tulis');
+  const panelFile = document.getElementById('panel-file');
+  const panelLink = document.getElementById('panel-link');
+
+  let isi = '';
+  let fileNama = '';
+  let fileTipe = 'text';
+
+  if (panelFile.style.display !== 'none') {
+    // Mode file upload
+    const driveLink = document.getElementById('materi-drive-link').value.trim();
+    if (_materiFileData) {
+      const ext = _materiFileData.name.split('.').pop().toLowerCase();
+      const imgExts = ['jpg','jpeg','png','gif'];
+      const pdfExt = ['pdf'];
+      const pptExts = ['ppt','pptx'];
+      const docExts = ['doc','docx'];
+      const fileSize = _materiFileData.size;
+      // Untuk SEMUA tipe file: baca sebagai base64 dan tampilkan utuh
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const b64 = e.target.result; // data:mime;base64,...
+        let isiFile = '';
+        if (imgExts.includes(ext)) {
+          isiFile = '<img src="' + b64 + '" alt="' + judul + '" style="max-width:100%;border-radius:8px;">';
+        } else if (pdfExt.includes(ext)) {
+          // Embed PDF utuh via object/iframe dengan base64
+          isiFile = '<div style="width:100%;"><object data="' + b64 + '" type="application/pdf" style="width:100%;height:600px;border:none;border-radius:10px;"><iframe src="' + b64 + '" style="width:100%;height:600px;border:none;border-radius:10px;"><p>Browser tidak mendukung tampilan PDF. <a href="' + b64 + '" download="' + _materiFileData.name + '">Unduh PDF</a></p></iframe></object></div>';
+        } else if (pptExts.includes(ext)) {
+          // PPT: tidak bisa di-embed langsung di browser, simpan sebagai download link
+          isiFile = '<div style="padding:1.25rem;background:#FEF9E7;border-radius:12px;text-align:center;border:2px dashed var(--emas);">' +
+            '<div style="font-size:2.5rem;margin-bottom:0.5rem;">📊</div>' +
+            '<div style="font-weight:700;color:var(--biru);margin-bottom:0.5rem;">' + _materiFileData.name + '</div>' +
+            '<div style="font-size:0.78rem;color:var(--teks2);margin-bottom:0.75rem;">' + (fileSize/1024).toFixed(1) + ' KB • PowerPoint</div>' +
+            '<a href="' + b64 + '" download="' + _materiFileData.name + '" style="display:inline-block;background:var(--biru);color:#fff;padding:0.5rem 1.25rem;border-radius:8px;font-weight:600;font-size:0.85rem;text-decoration:none;">⬇️ Unduh File PPT</a></div>';
+        } else if (docExts.includes(ext)) {
+          isiFile = '<div style="padding:1.25rem;background:#EBF3FB;border-radius:12px;text-align:center;border:2px dashed var(--biru2);">' +
+            '<div style="font-size:2.5rem;margin-bottom:0.5rem;">📝</div>' +
+            '<div style="font-weight:700;color:var(--biru);margin-bottom:0.5rem;">' + _materiFileData.name + '</div>' +
+            '<div style="font-size:0.78rem;color:var(--teks2);margin-bottom:0.75rem;">' + (fileSize/1024).toFixed(1) + ' KB • Word Document</div>' +
+            '<a href="' + b64 + '" download="' + _materiFileData.name + '" style="display:inline-block;background:var(--biru);color:#fff;padding:0.5rem 1.25rem;border-radius:8px;font-weight:600;font-size:0.85rem;text-decoration:none;">⬇️ Unduh File Word</a></div>';
+        } else {
+          isiFile = '<div style="padding:1rem;background:#EBF3FB;border-radius:10px;text-align:center;">' +
+            '<div style="font-size:2rem;margin-bottom:0.5rem;">📄</div>' +
+            '<div style="font-weight:700;color:var(--biru);">' + _materiFileData.name + '</div>' +
+            '<div style="margin-top:0.5rem;"><a href="' + b64 + '" download="' + _materiFileData.name + '" style="color:var(--biru2);font-weight:600;">⬇️ Unduh File</a></div></div>';
+        }
+        const mid = 'm' + Date.now();
+        const mData = { id: mid, judul, bab, isi: isiFile, fileTipe: ext, fileNama: _materiFileData.name, type: 'custom', guruEmail: currentUser.email };
+        db.materi[mid] = mData; saveDB();
+        if (USE_FB) {
+          // Base64 besar (>800KB) tidak bisa ke Firebase; simpan lokal saja & beri tahu
+          if (b64.length > 800000) {
+            alert('✅ Materi disimpan di perangkat ini.\n\nFile terlalu besar untuk disinkronkan ke semua pengguna. Gunakan Google Drive untuk berbagi dengan murid.');
+          } else {
+            _fbSet('materi/' + mid, mData).catch(()=>{});
+          }
+        }
+        _selesaiSimpanMateri();
+      };
+      reader.readAsDataURL(_materiFileData);
+      return; // async
+    } else if (driveLink) {
+      // Simpan link drive
+      let embedHtml = '';
+      if (driveLink.includes('drive.google.com')) {
+        // Convert Google Drive share link ke embed
+        const match = driveLink.match(/\/d\/([^/]+)/);
+        const fileId = match ? match[1] : '';
+        if (fileId) {
+          embedHtml = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" style="width:100%;height:400px;border:none;border-radius:10px;" allowfullscreen></iframe>`;
+        }
+      }
+      isi = embedHtml || `<div style="padding:1rem;background:#EBF3FB;border-radius:10px;">
+        <div style="font-size:0.85rem;font-weight:600;color:var(--biru);margin-bottom:0.5rem;">🔗 Link Materi</div>
+        <a href="${driveLink}" target="_blank" style="color:var(--biru2);word-break:break-all;">${driveLink}</a>
+      </div>`;
+      fileTipe = 'link';
+    } else {
+      alert('Pilih file atau masukkan link Drive!'); return;
+    }
+  } else if (panelLink.style.display !== 'none') {
+    // Mode link
+    const link = document.getElementById('materi-link').value.trim();
+    const desc = document.getElementById('materi-link-desc').value.trim();
+    if (!link) { alert('Link materi wajib diisi!'); return; }
+    let embedHtml = '';
+    // YouTube embed
+    const ytMatch = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?\s]+)/);
+    if (ytMatch) {
+      embedHtml = `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-bottom:0.75rem;">
+        <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen></iframe>
+      </div>`;
+    } else if (link.includes('drive.google.com')) {
+      const match = link.match(/\/d\/([^/]+)/);
+      const fileId = match ? match[1] : '';
+      if (fileId) embedHtml = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" style="width:100%;height:400px;border:none;border-radius:10px;" allowfullscreen></iframe>`;
+    }
+    isi = (embedHtml || `<div style="padding:0.85rem;background:#EBF3FB;border-radius:10px;"><a href="${link}" target="_blank" style="color:var(--biru2);font-weight:600;">🔗 ${link}</a></div>`)
+      + (desc ? `<p style="margin-top:0.75rem;">${desc}</p>` : '');
+    fileTipe = 'link';
+  } else {
+    // Mode tulis teks
+    isi = document.getElementById('materi-isi').value.trim();
+    if (!isi) { alert('Isi materi wajib diisi!'); return; }
+    isi = `<p>${isi.replace(/\n/g, '</p><p>')}</p>`;
+  }
+
+  const mid = 'm' + Date.now();
+  const m = { id: mid, judul, bab, isi, fileTipe, fileNama, type: 'custom', guruEmail: currentUser.email };
+  db.materi[mid] = m; saveDB();
+  if (USE_FB) { try { await _fbSet('materi/' + mid, m); } catch(e){} }
+  _selesaiSimpanMateri();
+}
+
+function _selesaiSimpanMateri() {
+  _materiFileData = null;
+  closeModal('modal-upload-materi');
+  // Reset semua field
+  ['materi-judul','materi-isi','materi-link','materi-link-desc','materi-drive-link'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  clearMateriFile && clearMateriFile();
+  switchMateriTab('tulis');
+  alert('✅ Materi berhasil ditambahkan!');
+  navigate('materi');
+}
+
+let customSoalList = [];
+function tambahSoalCustom() {
+  const soalDiv = document.getElementById('custom-soal-list');
+  const idx = customSoalList.length;
+  customSoalList.push({ q: '', opts: ['','','',''], ans: 0 });
+  const opsiLabels = ['A','B','C','D'];
+  soalDiv.innerHTML += `
+    <div class="guru-create-form" id="cs-${idx}" style="margin-bottom:0.75rem;border:1px solid #e0ddd6;border-radius:10px;padding:0.85rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <h4 style="margin:0;font-size:0.88rem;color:var(--biru);">Soal ${idx + 1}</h4>
+        <button onclick="hapusSoalCustom(${idx})" style="background:none;border:none;color:var(--merah);cursor:pointer;font-size:0.8rem;">✕ Hapus</button>
+      </div>
+      <div class="form-group"><label>Pertanyaan</label><input type="text" id="csq-${idx}" placeholder="Tulis pertanyaan..."></div>
+      <div style="font-size:0.78rem;color:var(--teks2);margin-bottom:0.4rem;">Tulis 4 opsi, lalu pilih yang benar:</div>
+      ${opsiLabels.map((lbl,oi) => `
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <input type="radio" name="ans-${idx}" id="csans-${idx}-${oi}" value="${oi}" ${oi===0?'checked':''} style="accent-color:var(--hijau);width:16px;height:16px;flex-shrink:0;">
+          <input type="text" id="cso-${idx}-${oi}" placeholder="Opsi ${lbl}" style="flex:1;padding:0.4rem 0.6rem;border:1.5px solid #d0cdc5;border-radius:7px;font-size:0.85rem;">
+          <label for="csans-${idx}-${oi}" style="font-size:0.75rem;color:var(--hijau);white-space:nowrap;cursor:pointer;">✓ Benar</label>
+        </div>`).join('')}
+    </div>`;
+}
+function hapusSoalCustom(idx) {
+  const el = document.getElementById('cs-'+idx);
+  if(el) el.remove();
+}
+
+async function simpanQuizCustom() {
+  const judul = document.getElementById('quiz-judul').value.trim();
+  const bab = document.getElementById('quiz-bab').value;
+  if (!judul) { alert('Judul quiz wajib diisi!'); return; }
+  // Kumpulkan soal dari DOM (bisa ada yang dihapus)
+  const soalDivs = document.querySelectorAll('#custom-soal-list [id^="cs-"]');
+  const soalArr = [];
+  soalDivs.forEach(div => {
+    const idx = div.id.replace('cs-','');
+    const qEl = document.getElementById('csq-'+idx);
+    if (!qEl || !qEl.value.trim()) return;
+    const opts = [0,1,2,3].map(oi => {
+      const el = document.getElementById(`cso-${idx}-${oi}`);
+      return el ? el.value.trim() || `Opsi ${String.fromCharCode(65+oi)}` : `Opsi ${String.fromCharCode(65+oi)}`;
+    });
+    // Baca radio jawaban benar
+    const radioSel = document.querySelector(`input[name="ans-${idx}"]:checked`);
+    const ans = radioSel ? parseInt(radioSel.value) : 0;
+    soalArr.push({ q: qEl.value.trim(), opts, ans });
+  });
+  if (soalArr.length === 0) { alert('Tambahkan minimal 1 soal!'); return; }
+  const token = generateToken('QZ');
+  const q = { id: 'q' + Date.now(), judul, bab, soal: soalArr, token, type: 'custom', guruEmail: currentUser.email };
+  db.quiz.push(q);
+  saveDB();
+  customSoalList = [];
+  closeModal('modal-buat-quiz');
+  document.getElementById('quiz-judul').value = '';
+  document.getElementById('custom-soal-list').innerHTML = '';
+  alert(`✅ Quiz "${judul}" berhasil disimpan!\n\nToken: ${token}\n\nSalin token lalu klik "Mulai Sesi" untuk membagikan ke murid.`);
+  navigate('quiz');
+}
+
+async function gabungKelas() {
+  const token = document.getElementById('token-kelas-input').value.trim().toUpperCase();
+  if (!token) { alert('Masukkan token kelas!'); return; }
+  let kelas = _arr(db.kelas).find(k => (k.token||'').toUpperCase() === token);
+  // Jika tidak ada lokal dan Firebase aktif, cari di Firebase
+  if (!kelas && USE_FB) {
+    try {
+      const snap = await _rtdb.ref('kelas').orderByChild('token').equalTo(token).once('value');
+      const val = snap.val();
+      if (val) { const entries = Object.values(val); kelas = entries[0]; if (kelas) db.kelas[kelas.id] = kelas; }
+    } catch(e) {}
+  }
+  if (!kelas) { alert('Token kelas tidak ditemukan!\nPastikan token benar (contoh: KLS-A1B2).'); return; }
+  const muridObj = kelas.murid || {};
+  const muridList = Array.isArray(muridObj) ? muridObj : Object.values(muridObj);
+  if (muridList.some(m => m.email === currentUser.email)) {
+    alert('Kamu sudah bergabung di kelas ini!'); closeModal('modal-gabung-kelas'); return;
+  }
+  const mk = _ekey(currentUser.email);
+  const muridData = { email: currentUser.email, name: currentUser.name, joinedAt: Date.now() };
+  if (!db.kelas[kelas.id]) db.kelas[kelas.id] = kelas;
+  if (!db.kelas[kelas.id].murid || Array.isArray(db.kelas[kelas.id].murid)) db.kelas[kelas.id].murid = {};
+  db.kelas[kelas.id].murid[mk] = muridData; saveDB();
+  if (USE_FB) { try { await _fbSet('kelas/' + kelas.id + '/murid/' + mk, muridData); } catch(e){} }
+  closeModal('modal-gabung-kelas');
+  document.getElementById('token-kelas-input').value = '';
+  alert('Berhasil bergabung di kelas "' + kelas.nama + '"! Selamat belajar!');
+  navigate('kelasku');
+}
+
+async function keluarKelas(id) {
+  if (!confirm('Yakin keluar dari kelas ini?')) return;
+  const mk = _ekey(currentUser.email);
+  if (db.kelas[id] && db.kelas[id].murid) delete db.kelas[id].murid[mk];
+  saveDB();
+  if (USE_FB) { try { await _fbDel('kelas/' + id + '/murid/' + mk); } catch(e){} }
+  render();
+}
+
+function mulaiQuizDenganToken() {
+  const token = document.getElementById('token-quiz-input').value.trim().toUpperCase();
+  if (!token) { alert('Masukkan token quiz!'); return; }
+  // Cari di sesi aktif guru dulu
+  const sesiAktif = db.sesiQuiz ? Object.values(db.sesiQuiz).find(s => s.token === token && s.aktif) : null;
+  const allQ = [...QUIZ_BAWAAN, ..._arr(db.quiz)];
+  let quiz = null;
+  if (sesiAktif) {
+    quiz = allQ.find(q => q.id === sesiAktif.quizId);
+  } else {
+    // Fallback: cari langsung di quiz bawaan atau custom
+    quiz = allQ.find(q => (q.token||'').toUpperCase() === token);
+  }
+  if (!quiz) {
+    alert('Token quiz tidak ditemukan!\nMinta token aktif dari gurumu.');
+    return;
+  }
+  closeModal('modal-token-quiz');
+  document.getElementById('token-quiz-input').value = '';
+  quizToken = token;
+  currentSesiId = sesiAktif ? sesiAktif.id : null;
+  currentQuiz = quiz;
+  currentQuizIdx = 0;
+  currentQuizAnswers = new Array(quiz.soal.length).fill(null);
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  renderQuizEngine();
+}
+
+// ===================== MATERI LENGKAP PER BAB (untuk PDF) =====================
+const MATERI_PDF = {
+  'm1': {
+    judul: 'BAB 1: Memahami Kedudukan dan Fungsi Pancasila',
+    bab: 'Bab 1',
+    konten: [
+      { judul: 'A. Arti Kedudukan dan Fungsi Pancasila', isi: [
+        'Pancasila merupakan dasar negara Indonesia yang memiliki peran sangat penting dalam kehidupan berbangsa dan bernegara. Pancasila tidak hanya sekedar kumpulan lima sila yang dihafalkan, tetapi merupakan hasil pemikiran mendalam para pendiri bangsa yang mencerminkan nilai-nilai luhur yang telah hidup dalam masyarakat Indonesia sejak dahulu.',
+        'Secara etimologis, istilah Pancasila berasal dari bahasa Sanskerta, yaitu "panca" yang berarti lima dan "sila" yang berarti dasar, sendi, atau aturan tingkah laku. Dengan demikian, Pancasila dapat diartikan sebagai lima dasar yang menjadi pedoman dalam kehidupan manusia.',
+        'Dalam konteks kenegaraan, Pancasila pertama kali diperkenalkan oleh Ir. Soekarno dalam sidang BPUPKI pada tanggal 1 Juni 1945. Setelah melalui berbagai proses diskusi dan perumusan, akhirnya Pancasila disepakati sebagai dasar negara Indonesia pada tanggal 18 Agustus 1945.',
+        'Kedudukan Pancasila dalam kehidupan bangsa Indonesia:\n• Jiwa Bangsa Indonesia – sumber semangat dan kekuatan dalam kehidupan berbangsa\n• Kepribadian Bangsa – ciri khas yang membedakan Indonesia dari bangsa lain\n• Sumber dari Segala Sumber Hukum – semua peraturan harus bersumber dari Pancasila\n• Perjanjian Luhur Bangsa – disepakati oleh para pendiri bangsa sebagai dasar negara',
+      ]},
+      { judul: 'B. Makna Pancasila sebagai Dasar Negara dan Pandangan Hidup', isi: [
+        'Pancasila memiliki dua makna utama dalam kehidupan bangsa Indonesia, yaitu sebagai dasar negara dan sebagai pandangan hidup. Kedua makna ini saling berkaitan dan tidak dapat dipisahkan.',
+        'Sebagai dasar negara, Pancasila menjadi pondasi dalam penyelenggaraan negara Indonesia. Hal ini tercantum secara jelas dalam Pembukaan UUD Negara Republik Indonesia Tahun 1945. Semua kebijakan dan keputusan yang diambil oleh pemerintah harus sesuai dengan nilai-nilai Pancasila.',
+        'Pancasila sebagai pandangan hidup berarti bahwa nilai-nilai yang terkandung dalam Pancasila menjadi pedoman dalam bersikap dan bertindak. Dalam kehidupan sehari-hari, kita harus saling menghormati, bekerja sama, dan tidak membeda-bedakan orang lain.',
+      ]},
+      { judul: 'C. Menyadari Pentingnya Kedudukan dan Fungsi Pancasila', isi: [
+        'Nilai-nilai Pancasila meliputi:\n1. Nilai Ketuhanan – mengajarkan beriman kepada Tuhan Yang Maha Esa dan menjalankan ajaran agama dengan penuh tanggung jawab.\n2. Nilai Kemanusiaan – mengajarkan pentingnya menghargai sesama manusia. Setiap manusia memiliki hak dan kewajiban yang sama.\n3. Nilai Persatuan – menekankan pentingnya menjaga keutuhan bangsa di tengah keberagaman suku, agama, dan budaya.\n4. Nilai Kerakyatan – mengajarkan bahwa keputusan harus diambil melalui musyawarah mufakat.\n5. Nilai Keadilan – mengajarkan keseimbangan antara hak dan kewajiban. Setiap orang berhak mendapatkan keadilan.',
+        'Penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari sangat penting untuk menciptakan kehidupan yang harmonis, baik dalam lingkungan keluarga, sekolah, maupun masyarakat.',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'Pancasila merupakan dasar negara dan pandangan hidup bangsa Indonesia yang memiliki kedudukan sangat penting dalam kehidupan berbangsa dan bernegara. Pancasila berfungsi sebagai jiwa bangsa, kepribadian bangsa, serta sumber dari segala sumber hukum. Nilai-nilai yang terkandung dalam Pancasila harus diterapkan dalam berbagai aspek kehidupan agar tercipta masyarakat yang adil, damai, dan sejahtera.',
+      ]},
+    ]
+  },
+  'm2': {
+    judul: 'BAB 2: Menumbuhkan Kesadaran terhadap UUD Negara Republik Indonesia Tahun 1945',
+    bab: 'Bab 2',
+    konten: [
+      { judul: 'A. Kedudukan dan Makna Pembukaan UUD 1945', isi: [
+        'Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 merupakan hukum dasar tertulis yang menjadi landasan dalam penyelenggaraan negara. Pembukaan UUD 1945 memuat pokok-pokok pikiran yang menjadi dasar dalam kehidupan berbangsa dan bernegara.',
+        'Pembukaan UUD 1945 tidak dapat diubah, karena perubahan terhadap Pembukaan berarti mengubah dasar negara itu sendiri.',
+        'Empat alinea Pembukaan UUD 1945:\n• Alinea 1: Menegaskan bahwa kemerdekaan adalah hak segala bangsa dan penjajahan harus dihapuskan.\n• Alinea 2: Menjelaskan perjuangan panjang bangsa Indonesia mencapai kemerdekaan.\n• Alinea 3: Menyatakan kemerdekaan atas berkat rahmat Tuhan Yang Maha Esa.\n• Alinea 4: Memuat tujuan negara dan dasar negara Pancasila.',
+        'Tujuan negara Indonesia (Alinea 4): melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.',
+      ]},
+      { judul: 'B. Hubungan Pembukaan UUD 1945 dengan Proklamasi Kemerdekaan', isi: [
+        'Proklamasi Kemerdekaan Indonesia yang dibacakan pada tanggal 17 Agustus 1945 merupakan peristiwa penting yang menandai lahirnya negara Indonesia.',
+        'Pembukaan UUD 1945 memiliki hubungan yang sangat erat dengan Proklamasi Kemerdekaan. Proklamasi merupakan pernyataan kemerdekaan secara singkat, sedangkan Pembukaan UUD 1945 merupakan penjabaran lebih lanjut dari makna kemerdekaan tersebut.',
+        'Pembukaan UUD 1945 juga memberikan dasar hukum bagi berdirinya negara Indonesia, sehingga Proklamasi dan Pembukaan UUD 1945 saling melengkapi dalam membentuk negara Indonesia.',
+      ]},
+      { judul: 'C. Makna UUD Negara Republik Indonesia Tahun 1945', isi: [
+        'UUD 1945 merupakan hukum dasar tertulis yang mengatur kehidupan bernegara dan memiliki kedudukan tertinggi dalam sistem hukum Indonesia.',
+        'UUD 1945 tidak hanya mengatur tentang pemerintahan, tetapi juga menjamin hak dan kewajiban warga negara: hak mendapatkan pendidikan, perlindungan hukum, dan kebebasan berpendapat. Di sisi lain, warga negara juga memiliki kewajiban untuk menaati hukum dan menjaga ketertiban.',
+        'UUD 1945 juga mengatur tentang lembaga-lembaga negara dan pembagian kekuasaan untuk mencegah penyalahgunaan kekuasaan.',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'UUD Negara Republik Indonesia Tahun 1945 merupakan hukum dasar tertulis yang memiliki kedudukan tertinggi dalam sistem hukum Indonesia. Pembukaan UUD 1945 memuat dasar negara Pancasila dan tujuan bangsa Indonesia. Pembukaan juga memiliki hubungan erat dengan Proklamasi Kemerdekaan sebagai penjabaran dari makna kemerdekaan. UUD 1945 menjamin hak dan kewajiban warga negara dalam kehidupan berbangsa dan bernegara.',
+      ]},
+    ]
+  },
+  'm3': {
+    judul: 'BAB 3: Memaknai Peraturan Perundang-undangan',
+    bab: 'Bab 3',
+    konten: [
+      { judul: 'A. Pengertian dan Tujuan Hukum', isi: [
+        'Hukum merupakan seperangkat aturan yang dibuat oleh lembaga yang berwenang dan bersifat mengikat seluruh masyarakat. Setiap orang tanpa terkecuali wajib mematuhi hukum yang berlaku. Jika seseorang melanggar hukum, maka akan dikenakan sanksi sesuai dengan aturan yang berlaku.',
+        'Tujuan utama hukum:\n• Menciptakan ketertiban dalam masyarakat\n• Menciptakan keadilan – setiap orang memiliki hak yang sama di hadapan hukum\n• Memberikan perlindungan kepada masyarakat dari tindakan yang merugikan\n• Mengatur hubungan antara individu dengan individu, individu dengan masyarakat, dan individu dengan negara',
+        'Tanpa adanya hukum, kehidupan masyarakat akan menjadi kacau karena tidak ada batasan dalam bertindak. Hukum dibuat untuk kebaikan bersama, sehingga setiap orang memiliki tanggung jawab untuk mematuhinya.',
+      ]},
+      { judul: 'B. Tata Urutan Peraturan Perundang-undangan', isi: [
+        'Dalam sistem hukum di Indonesia, terdapat hierarki peraturan perundang-undangan sebagai berikut:\n1. Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (tertinggi)\n2. Undang-Undang dan Peraturan Pemerintah Pengganti Undang-Undang (Perpu)\n3. Peraturan Pemerintah\n4. Peraturan Presiden\n5. Peraturan Daerah (Provinsi dan Kabupaten/Kota)',
+        'Tata urutan ini sangat penting untuk menjaga keteraturan dalam sistem hukum. Setiap peraturan harus mengacu pada peraturan yang lebih tinggi dan tidak boleh bertentangan dengannya.',
+      ]},
+      { judul: 'C. Pentingnya Taat Hukum', isi: [
+        'Ketaatan terhadap hukum merupakan salah satu ciri masyarakat yang tertib dan beradab. Taat hukum tidak hanya berarti mematuhi aturan karena takut hukuman, tetapi juga karena kesadaran bahwa hukum dibuat untuk kebaikan bersama.',
+        'Contoh ketaatan hukum dalam kehidupan sehari-hari: menaati aturan lalu lintas, tidak melanggar tata tertib sekolah, serta menghormati hak orang lain.',
+        'Ketaatan hukum juga merupakan bentuk tanggung jawab sebagai warga negara. Dengan menaati hukum, kita berkontribusi dalam menciptakan kehidupan yang lebih baik bagi seluruh masyarakat.',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'Hukum merupakan aturan yang dibuat untuk mengatur kehidupan masyarakat agar berjalan dengan tertib, aman, dan adil. Dalam sistem hukum Indonesia, terdapat tata urutan peraturan perundang-undangan yang menunjukkan tingkatan masing-masing peraturan. Ketaatan terhadap hukum sangat penting untuk menciptakan kehidupan yang harmonis. Setiap warga negara harus memiliki kesadaran hukum dan menaati aturan yang berlaku.',
+      ]},
+    ]
+  },
+  'm4': {
+    judul: 'BAB 4: Semangat Kebangkitan Nasional',
+    bab: 'Bab 4',
+    konten: [
+      { judul: 'A. Latar Belakang Kebangkitan Nasional', isi: [
+        'Sebelum munculnya Kebangkitan Nasional, perjuangan bangsa Indonesia melawan penjajahan masih bersifat kedaerahan. Setiap daerah melakukan perlawanan sendiri-sendiri tanpa koordinasi yang jelas, sehingga mudah dipatahkan oleh penjajah.',
+        'Pada awal abad ke-20, banyak pemuda Indonesia yang memperoleh pendidikan, baik di dalam negeri maupun di luar negeri. Melalui pendidikan, mereka mulai memahami pentingnya persatuan dan nasionalisme.',
+        'Selain faktor pendidikan, perkembangan komunikasi dan transportasi juga turut mempengaruhi munculnya kesadaran nasional. Informasi dapat tersebar dengan lebih cepat sehingga masyarakat mulai memahami kondisi yang terjadi di berbagai daerah.',
+      ]},
+      { judul: 'B. Munculnya Organisasi Nasional', isi: [
+        'Budi Utomo (1908) adalah organisasi yang menandai awal Kebangkitan Nasional. Didirikan oleh para pelajar dan tokoh terpelajar dengan tujuan meningkatkan pendidikan dan kesejahteraan masyarakat. Ini adalah pertama kalinya perjuangan dilakukan secara terorganisir dan tidak bersifat kedaerahan.',
+        'Setelah Budi Utomo, muncul berbagai organisasi lain yang bergerak dalam bidang pendidikan, sosial, dan politik. Semua memiliki tujuan yang sama: mencapai kemerdekaan Indonesia.',
+        'Keberadaan organisasi nasional memberikan dampak besar bagi perjuangan bangsa Indonesia. Melalui organisasi, masyarakat dapat bekerja sama dan menyusun strategi perjuangan yang lebih efektif.',
+      ]},
+      { judul: 'C. Makna Kebangkitan Nasional', isi: [
+        'Kebangkitan Nasional menandai perubahan cara berpikir masyarakat Indonesia dari yang bersifat kedaerahan menjadi bersifat nasional.',
+        'Makna utama Kebangkitan Nasional:\n• Tumbuhnya kesadaran akan pentingnya persatuan\n• Pentingnya pendidikan dalam perjuangan\n• Tumbuhnya semangat nasionalisme – rasa cinta terhadap tanah air',
+        'Nilai-nilai yang terkandung dalam Kebangkitan Nasional seperti persatuan, kerja sama, dan semangat juang masih sangat relevan hingga saat ini untuk menjaga keutuhan bangsa dan menghadapi berbagai tantangan di era modern.',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'Kebangkitan Nasional merupakan peristiwa penting dalam sejarah Indonesia yang menandai munculnya kesadaran bangsa untuk bersatu dalam melawan penjajahan. Latar belakangnya dipengaruhi oleh kegagalan perjuangan kedaerahan, munculnya golongan terpelajar, serta berkembangnya kesadaran nasional. Munculnya organisasi seperti Budi Utomo menjadi awal perjuangan yang terorganisir. Nilai-nilai persatuan, nasionalisme, dan pentingnya pendidikan masih relevan dan perlu diterapkan dalam kehidupan sehari-hari.',
+      ]},
+    ]
+  },
+  'm5': {
+    judul: 'BAB 5: Sumpah Pemuda dalam Bingkai Bhinneka Tunggal Ika',
+    bab: 'Bab 5',
+    konten: [
+      { judul: 'A. Latar Belakang Sumpah Pemuda', isi: [
+        'Sumpah Pemuda merupakan salah satu peristiwa penting dalam sejarah perjuangan bangsa Indonesia. Sebelumnya, bangsa Indonesia masih mengalami penjajahan dan masyarakat hidup terpecah-pecah berdasarkan suku, daerah, dan golongan.',
+        'Pada awal abad ke-20, organisasi-organisasi pemuda seperti Jong Java, Jong Sumatra, Jong Celebes, dan lainnya mulai bermunculan. Meskipun berasal dari latar belakang berbeda, para pemuda memiliki semangat yang sama untuk memajukan bangsa Indonesia.',
+        'Gagasan menyatukan seluruh pemuda Indonesia diwujudkan melalui Kongres Pemuda yang diadakan pada tahun 1928. Dalam kongres ini, para pemuda dari berbagai daerah berkumpul untuk membahas persatuan bangsa.',
+      ]},
+      { judul: 'B. Isi dan Makna Sumpah Pemuda', isi: [
+        'Sumpah Pemuda merupakan hasil Kongres Pemuda II yang dilaksanakan pada tanggal 28 Oktober 1928. Para pemuda mengikrarkan tiga janji:\n1. Kami putra dan putri Indonesia, mengaku bertumpah darah yang satu, tanah Indonesia.\n2. Kami putra dan putri Indonesia, mengaku berbangsa yang satu, bangsa Indonesia.\n3. Kami putra dan putri Indonesia, menjunjung bahasa persatuan, bahasa Indonesia.',
+        'Makna setiap ikrar:\n• Satu tanah air: seluruh wilayah Indonesia merupakan satu kesatuan yang tidak dapat dipisahkan\n• Satu bangsa: seluruh masyarakat Indonesia, meskipun dari berbagai suku, adalah satu bangsa dengan tujuan sama\n• Satu bahasa: bahasa Indonesia menjadi alat komunikasi yang menyatukan masyarakat dari berbagai daerah',
+      ]},
+      { judul: 'C. Nilai-Nilai Sumpah Pemuda dalam Bingkai Bhinneka Tunggal Ika', isi: [
+        'Nilai-nilai yang terkandung dalam Sumpah Pemuda:\n• Persatuan dan kesatuan – meskipun berbeda, tetap harus bersatu sebagai satu bangsa\n• Toleransi – menghargai perbedaan suku, agama, maupun budaya\n• Semangat kebangsaan – rasa cinta terhadap tanah air dan keinginan memajukan bangsa',
+        'Sumpah Pemuda sejalan dengan semboyan Bhinneka Tunggal Ika yang berarti "berbeda-beda tetapi tetap satu". Semboyan ini mencerminkan kondisi bangsa Indonesia yang memiliki keberagaman, namun tetap bersatu sebagai satu bangsa.',
+        'Dalam kehidupan sehari-hari, nilai-nilai Sumpah Pemuda dapat diterapkan melalui: menghargai perbedaan, menjaga persatuan, serta bekerja sama dalam kehidupan bermasyarakat.',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'Sumpah Pemuda merupakan peristiwa penting yang menandai persatuan bangsa Indonesia pada 28 Oktober 1928. Isinya menegaskan satu tanah air, satu bangsa, dan satu bahasa Indonesia. Nilai-nilai yang terkandung meliputi persatuan, toleransi, dan semangat kebangsaan. Nilai-nilai tersebut harus diterapkan dalam kehidupan sehari-hari untuk menjaga keutuhan bangsa dalam bingkai Bhinneka Tunggal Ika.',
+      ]},
+    ]
+  },
+  'm6': {
+    judul: 'BAB 6: Memperkuat Komitmen Kebangsaan',
+    bab: 'Bab 6',
+    konten: [
+      { judul: 'A. Pengertian Komitmen Kebangsaan', isi: [
+        'Komitmen kebangsaan merupakan sikap setia dan rasa cinta yang dimiliki oleh setiap warga negara terhadap bangsa dan negaranya. Komitmen ini tidak hanya diwujudkan dalam bentuk ucapan, tetapi juga dalam tindakan nyata dalam kehidupan sehari-hari.',
+        'Komitmen kebangsaan juga berkaitan dengan kesadaran akan identitas sebagai bangsa Indonesia. Setiap warga negara harus memiliki rasa bangga terhadap negaranya serta berusaha untuk menjaga nama baik bangsa melalui sikap menghargai simbol-simbol negara seperti bendera, lagu kebangsaan, dan bahasa Indonesia.',
+      ]},
+      { judul: 'B. Bentuk-Bentuk Komitmen Kebangsaan', isi: [
+        'Bentuk-bentuk komitmen kebangsaan:\n• Cinta tanah air – memiliki rasa bangga terhadap bangsa Indonesia dan berusaha melestarikan budaya bangsa\n• Rela berkorban – bersedia mengorbankan kepentingan pribadi demi kepentingan bangsa dan negara\n• Menjaga persatuan dan kesatuan – menghargai perbedaan dan tidak menjadikannya alasan untuk berpecah belah\n• Gotong royong – kerja sama dan kebersamaan dalam menyelesaikan berbagai masalah\n• Menaati peraturan – menunjukkan sikap tanggung jawab sebagai warga negara',
+      ]},
+      { judul: 'C. Tantangan dan Upaya Memperkuat Komitmen Kebangsaan', isi: [
+        'Tantangan komitmen kebangsaan di era globalisasi:\n• Pengaruh budaya asing yang dapat mengurangi rasa cinta terhadap bangsa sendiri\n• Menurunnya rasa nasionalisme di kalangan generasi muda\n• Konflik sosial yang disebabkan oleh perbedaan suku, agama, dan budaya',
+        'Upaya memperkuat komitmen kebangsaan:\n• Pendidikan – menanamkan nilai-nilai kebangsaan sejak dini\n• Peran keluarga dan masyarakat dalam membentuk karakter individu\n• Pemanfaatan teknologi – menggunakan media sosial untuk menyebarkan informasi positif tentang budaya dan nilai-nilai bangsa Indonesia',
+      ]},
+      { judul: 'Rangkuman', isi: [
+        'Komitmen kebangsaan merupakan sikap setia dan cinta terhadap bangsa dan negara yang harus dimiliki oleh setiap warga negara. Komitmen ini dapat diwujudkan melalui berbagai bentuk: cinta tanah air, rela berkorban, menjaga persatuan, gotong royong, dan menaati aturan. Dalam era globalisasi, komitmen kebangsaan menghadapi berbagai tantangan. Diperlukan upaya melalui pendidikan, peran keluarga, serta pemanfaatan teknologi untuk memperkuatnya.',
+      ]},
+    ]
+  }
+};
+
+function downloadMateri(id) {
+  const allMateri = [...MATERI_BAWAAN, ..._arr(db.materi)];
+  const m = allMateri.find(x => x.id === id);
+  if (!m) return;
+
+  // Cek apakah ini materi bawaan dengan konten PDF lengkap
+  const pdfData = MATERI_PDF[id];
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    const pageW = 210;
+    const pageH = 297;
+    const marginL = 18;
+    const marginR = 18;
+    const marginT = 20;
+    const marginB = 25;
+    const usableW = pageW - marginL - marginR;
+    let y = marginT;
+
+    // Warna tema
+    const biru = [26, 58, 92];
+    const emas = [212, 160, 23];
+    const teks = [28, 28, 28];
+    const abu = [240, 237, 232];
+
+    // Header halaman
+    function addPageHeader() {
+      doc.setFillColor(...biru);
+      doc.rect(0, 0, pageW, 14, 'F');
+      doc.setFillColor(...emas);
+      doc.rect(0, 14, pageW, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.text('JELAJAH NUSANTARA – PKN SMP Kelas 8', marginL, 9);
+      doc.text(`Hal. ${doc.internal.getCurrentPageInfo().pageNumber}`, pageW - marginR, 9, { align: 'right' });
+      doc.setTextColor(...teks);
+      y = 22;
+    }
+
+    // Footer
+    function addPageFooter() {
+      const pNum = doc.internal.getCurrentPageInfo().pageNumber;
+      doc.setFillColor(...abu);
+      doc.rect(0, pageH - 12, pageW, 12, 'F');
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 100, 100);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Platform Pembelajaran PKN SMP Kelas 8 | Jelajah Nusantara | Mahasiswa PPKn UNY 2024', pageW / 2, pageH - 5, { align: 'center' });
+    }
+
+    function checkY(needed) {
+      if (y + needed > pageH - marginB) {
+        addPageFooter();
+        doc.addPage();
+        addPageHeader();
+      }
+    }
+
+    function writeText(text, fontSize, bold, color, indent) {
+      doc.setFontSize(fontSize);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.setTextColor(...(color || teks));
+      const lines = doc.splitTextToSize(text, usableW - (indent || 0));
+      const lineH = fontSize * 0.45;
+      checkY(lines.length * lineH + 2);
+      doc.text(lines, marginL + (indent || 0), y);
+      y += lines.length * lineH + 2;
+    }
+
+    // --- HALAMAN SAMPUL ---
+    doc.setFillColor(...biru);
+    doc.rect(0, 0, pageW, pageH, 'F');
+    // Garis aksen
+    doc.setFillColor(...emas);
+    doc.rect(0, 0, 8, pageH, 'F');
+    // Ornamen geometris (tidak pakai emoji karena jsPDF tidak render emoji dengan benar)
+    doc.setFillColor(212, 160, 23); // emas
+    doc.circle(pageW / 2, 62, 14, 'F');
+    doc.setFillColor(26, 58, 92); // biru
+    doc.circle(pageW / 2, 62, 10, 'F');
+    doc.setFillColor(212, 160, 23);
+    doc.circle(pageW / 2, 62, 5, 'F');
+    // Judul app
+    doc.setFontSize(24);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emas);
+    doc.text('JELAJAH NUSANTARA', pageW / 2, 105, { align: 'center' });
+    doc.setFontSize(11);
+    doc.setTextColor(200, 220, 255);
+    doc.text('Platform Pembelajaran PKN SMP Kelas 8', pageW / 2, 114, { align: 'center' });
+    // Garis pemisah
+    doc.setDrawColor(...emas);
+    doc.setLineWidth(0.5);
+    doc.line(marginL + 15, 120, pageW - marginR - 15, 120);
+    // Judul bab
+    const judulBab = pdfData ? pdfData.judul : m.judul;
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(255, 255, 255);
+    const splitJudul = doc.splitTextToSize(judulBab, usableW - 20);
+    doc.text(splitJudul, pageW / 2, 132, { align: 'center' });
+    // Badge bab
+    doc.setFillColor(...emas);
+    doc.roundedRect(pageW / 2 - 20, 148, 40, 9, 2, 2, 'F');
+    doc.setFontSize(9);
+    doc.setTextColor(...biru);
+    doc.setFont('helvetica', 'bold');
+    doc.text(m.bab.toUpperCase(), pageW / 2, 154, { align: 'center' });
+    // Footer sampul
+    doc.setFontSize(8.5);
+    doc.setTextColor(180, 200, 230);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Ayu • Fai • Fika • Risda', pageW / 2, pageH - 30, { align: 'center' });
+    doc.text('Mahasiswa PPKn – Universitas Negeri Yogyakarta 2024', pageW / 2, pageH - 22, { align: 'center' });
+    doc.setDrawColor(...emas);
+    doc.line(marginL + 25, pageH - 18, pageW - marginR - 25, pageH - 18);
+
+    // --- HALAMAN ISI ---
+    doc.addPage();
+    addPageHeader();
+
+    if (pdfData) {
+      // Judul bab utama
+      doc.setFillColor(...biru);
+      doc.roundedRect(marginL - 2, y - 5, usableW + 4, 14, 3, 3, 'F');
+      doc.setFontSize(13);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(255, 255, 255);
+      const splitMain = doc.splitTextToSize(pdfData.judul, usableW - 4);
+      doc.text(splitMain, marginL + 1, y + 3);
+      y += splitMain.length * 6 + 8;
+
+      pdfData.konten.forEach((seksi, si) => {
+        checkY(20);
+        // Sub-judul seksi
+        doc.setFillColor(...emas);
+        doc.rect(marginL - 2, y - 4, 4, 10, 'F');
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...biru);
+        doc.text(seksi.judul, marginL + 5, y + 3);
+        y += 10;
+        // Konten seksi
+        seksi.isi.forEach(para => {
+          writeText(para, 9.5, false, teks, 0);
+          y += 2;
+        });
+        y += 4;
+      });
+    } else {
+      // Materi custom (konten HTML sederhana)
+      writeText(m.judul, 14, true, biru, 0);
+      y += 4;
+      doc.setFillColor(...emas);
+      doc.rect(marginL, y, usableW, 0.5, 'F');
+      y += 5;
+      const plain = m.isi.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      writeText(plain, 9.5, false, teks, 0);
+    }
+
+    addPageFooter();
+
+    // Simpan PDF
+    const fileName = (pdfData ? pdfData.bab + ' - ' + pdfData.judul.replace('BAB \\d+: ', '') : m.judul)
+      .replace(/[^a-zA-Z0-9 \-]/g, '')
+      .trim()
+      .substring(0, 60);
+    doc.save(fileName + '.pdf');
+
+  } catch(err) {
+    // Fallback ke TXT jika jsPDF tidak tersedia
+    const text = `${m.judul}\n${m.bab}\n${'='.repeat(40)}\n\n${m.isi.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}`;
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${m.judul}.txt`;
+    a.click();
+  }
+}
+
+// ===================== SESI QUIZ (GURU) =====================
+async function mulaiSesiQuiz(qid) {
+  if (!db.sesiQuiz) db.sesiQuiz = {};
+  const existing = _arr(db.sesiQuiz).find(s => s.quizId === qid && s.guruEmail === currentUser.email && s.aktif);
+  if (existing) { alert('Sesi sudah aktif!\nToken: ' + existing.token); return; }
+  const token = generateToken('QZ');
+  const sid = 's' + Date.now();
+  const sesiData = { id: sid, quizId: qid, guruEmail: currentUser.email, guruName: currentUser.name, token, aktif: true, mulai: Date.now() };
+  db.sesiQuiz[sid] = sesiData; saveDB();
+  if (USE_FB) { try { await _fbSet('sesiQuiz/' + sid, sesiData); } catch(e){} }
+  render();
+  navigator.clipboard.writeText(token).catch(()=>{});
+  alert('Sesi quiz dimulai!\n\nToken: ' + token + '\n\nToken disalin otomatis. Bagikan ke murid!');
+}
+
+async function akhiriSesiQuiz(qid) {
+  if (!db.sesiQuiz) return;
+  const sesi = _arr(db.sesiQuiz).find(s => s.quizId === qid && s.guruEmail === currentUser.email && s.aktif);
+  if (!sesi) return;
+  if (!confirm('Akhiri sesi? Murid yang belum selesai tidak bisa pakai token ini lagi.')) return;
+  const upd = { aktif: false, selesai: Date.now() };
+  Object.assign(db.sesiQuiz[sesi.id], upd); saveDB();
+  if (USE_FB) { try { await _fbUpd('sesiQuiz/' + sesi.id, upd); } catch(e){} }
+  render();
+}
+
+function toggleTokenQuiz(qid) {
+  const el = document.getElementById('token-reveal-' + qid);
+  if (!el) return;
+  el.classList.toggle('hidden');
+}
+
+function copyToken(token) {
+  navigator.clipboard.writeText(token).then(() => {
+    alert(`✅ Token "${token}" berhasil disalin!\nBagikan ke murid agar bisa mengikuti quiz.`);
+  }).catch(() => {
+    prompt('Salin token ini:', token);
+  });
+}
+
+function guruMulaiQuiz(qid) {
+  const allQ = [...QUIZ_BAWAAN, ..._arr(db.quiz)];
+  const quiz = allQ.find(q => q.id === qid);
+  if (!quiz) return;
+  if (!confirm(`Preview quiz "${quiz.judul}" (${quiz.soal.length} soal)?\n\nNilai preview tidak akan disimpan.`)) return;
+  quizToken = quiz.token || '';
+  currentQuiz = quiz;
+  currentQuizIdx = 0;
+  currentQuizAnswers = new Array(quiz.soal.length).fill(null);
+  _isGuruPreview = true;
+  _quizSubmitted = false;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  renderQuizEngine();
+}
+
+// Close overlay on backdrop click
+document.querySelectorAll('.overlay').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) el.classList.add('hidden');
+  });
+});
+</script>
+</body>
+</html>
